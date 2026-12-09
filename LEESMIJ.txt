@@ -1,0 +1,20 @@
+Chaldeeuwse Kerk Sint-Efrem Mechelen – website als app
+
+Wat zit erin
+- index.html            de volledige site (parochie, kalender, lezingen, communie)
+- logo.webp             het parochielogo
+- manifest.webmanifest  naam en kleuren van de app
+- sw.js                 laat de site ook zonder internet werken
+- icons/                app-iconen met het parochielogo (iPhone, Android, browser)
+
+Hoe online zetten
+1. Koop een domeinnaam, bv. sint-efrem.be (via een Belgische registrar, enkele euro's per jaar).
+2. Kies hosting met HTTPS. Gratis en eenvoudig: Netlify (sleep deze map naar app.netlify.com/drop)
+   of Cloudflare Pages / GitHub Pages. Koppel daar je domeinnaam.
+3. Zet ALLE bestanden uit deze map in de hoofdmap van de site (niet alleen index.html).
+4. Open de site op de iPhone in Safari > Deel-icoon > Zet op beginscherm.
+   Het icoon is nu het logo van de parochie en de app opent zonder adresbalk.
+
+Belangrijk
+- HTTPS is nodig voor de offline-werking.
+- Na een aanpassing: vervang index.html. De app haalt de nieuwe versie vanzelf op.
