@@ -45,8 +45,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .me{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .me input{font:16px Nunito,sans-serif;padding:11px 14px;border-radius:14px;border:2px solid #c08a2e;background:#5a0f18;color:#fff;width:190px}
 .me input::placeholder{color:#e8c9a0}
-.lang{display:inline-flex;background:#5a0f18;border-radius:999px;padding:4px;gap:2px}
-.lang button{min-height:38px;padding:0 14px;color:#fff;font-weight:600;border-radius:999px;font-size:16px}
+.lang{display:inline-flex;background:#5a0f18;border-radius:999px;padding:3px;gap:2px}body:not(.ishome) .lang{display:none}
+.lang button{min-height:26px;padding:0 10px;color:#fff;font-weight:600;border-radius:999px;font-size:12px}
 .lang button[aria-pressed=true]{background:var(--gold);color:#7b1420}
 .pill{display:inline-flex;gap:8px;align-items:center;background:#5a0f18;border-radius:999px;padding:7px 16px 7px 9px;font-family:Fredoka;font-size:18px;white-space:nowrap}
 .pill svg{width:28px;height:28px}
@@ -840,7 +840,7 @@ ENG.kleur=(S,e,fin)=>{const k=KP[e.w];const cols=['#ffffff','#d6336c','#e8702a',
 
 /* ---------- weergaven ---------- */
 const app=$('#app');
-function setTab(v){const PL={kalender:['Liturgische kalender','Calendrier liturgique'],donaties:['Donaties','Dons'],praktisch:['Praktisch','Infos pratiques'],nieuws:['Mededelingen','Annonces'],sacramenten:['Sacramenten','Sacrements'],'over-ons':['Over ons','Qui sommes-nous'],homilieen:['Homilieën','Homélies'],aanvragen:['Aanvragen','Demandes']};const sec=v==='home'?'home':PL[v]?'kal':'com';document.body.classList.toggle('nocom',sec!=='com');
+function setTab(v){const PL={kalender:['Liturgische kalender','Calendrier liturgique'],donaties:['Donaties','Dons'],praktisch:['Praktisch','Infos pratiques'],nieuws:['Mededelingen','Annonces'],sacramenten:['Sacramenten','Sacrements'],'over-ons':['Over ons','Qui sommes-nous'],homilieen:['Homilieën','Homélies'],aanvragen:['Aanvragen','Demandes']};const sec=v==='home'?'home':PL[v]?'kal':'com';document.body.classList.toggle('nocom',sec!=='com');document.body.classList.toggle('ishome',sec==='home');
   const home=`<a href="#home">⌂ ${tr('Sint-Efrem','Saint-Éphrem')}</a>`,ch=`<a href="#eerste-communie">← ${tr('Eerste communie','Première communion')}</a>`;
   $('#crumb').innerHTML=sec==='home'?'':sec==='kal'?home+`<span>${tr(PL[v][0],PL[v][1])}</span>`:v==='ecom'?home+`<span>${tr('Eerste communie','Première communion')}</span>`:home+ch}
 const CTILES=[['weg','kruis','#7b1420','Mijn weg','Mon chemin','20 lessen met opdrachten','20 leçons avec activités'],['communie','hostie','#b07a12','De communie','La communion','Alles over de grote dag','Tout sur le grand jour'],['speelplein','ster','#2f6fa3','Speelplein','Jeux','Spelletjes en puzzels','Jeux et puzzles'],['kinderbijbel','bijbel','#6e1f3c','Kinderbijbel','Bible des enfants','33 bijbelverhalen','33 histoires bibliques'],['gebeden','duif','#2f7d4f','Gebeden','Prières','Gebeden in Soureth','Prières en soureth'],['boekje','hart','#c0392b','Mijn boekje','Mon carnet','Wat ik geleerd heb','Ce que j’ai appris'],['rugzak','palm','#9a6b12','Mijn rugzak','Mon sac à dos','Mijn medailles en tekeningen','Mes médailles et dessins']];
