@@ -9,3 +9,8 @@
   for = "/index.html"
   [headers.values]
     Cache-Control = "no-cache"
+[[headers]]
+  for = "/agenda.ics"
+  [headers.values]
+    Content-Type = "text/calendar; charset=utf-8"
+    Cache-Control = "max-age=3600"

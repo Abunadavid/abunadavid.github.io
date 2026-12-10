@@ -463,6 +463,9 @@ body.lswap #app,body.lswap .brand>div,body.lswap #crumb,body.lswap #foot{opacity
 body.ishome .tiles.four{grid-template-columns:repeat(5,1fr)!important;max-width:1100px}@media(max-width:1000px){body.ishome .tiles.four{grid-template-columns:repeat(3,1fr)!important}}@media(max-width:700px){body.ishome .tiles.four{grid-template-columns:1fr!important}}
 .gc.fast{background:light-dark(#efe6f5,#2a2033)}.gc.fast.vac{background:light-dark(#e6efe6,#1f2a22)}.gc.fast::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:#7a4f9a}.kleg .lfa::before{background:#7a4f9a}.kfast{color:light-dark(#5e3a7a,#c9a6e6);font-weight:700;margin:6px 0}.kfast a{color:inherit}
 .vd{background:#5e3a7a}.vnow{margin-bottom:16px}.vrl{margin:0;padding-left:20px;line-height:1.7}.ncard.past{opacity:.55}
+
+.calb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:var(--soft)}.calb a,.calb button{font:inherit;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;border:1.5px solid var(--gold);background:var(--card);color:var(--bord);text-decoration:none;cursor:pointer;min-height:0}.calb a:hover,.calb button:hover{background:var(--tint)}
+.subs{margin-top:18px}.subs code{font-size:12px;word-break:break-all;background:var(--tint);padding:2px 6px;border-radius:6px}.zact{display:flex;flex-direction:column;align-items:flex-end;gap:4px}@media(max-width:700px){.zact{align-items:flex-start}}
 </style>
 <main><div class="wrap" id="app"></div></main>
 <footer id="foot">Chaldeeuwse Kerk Sint-Efrem Mechelen · Je sterren, tekeningen en medailles worden bewaard op dit toestel.</footer>
@@ -992,7 +995,7 @@ function sundayHTML(){const t=today();const k=Object.keys(KDAY).sort().find(x=>x
   const d=pd(k),kd=KDAY[k],h=HOM.find(x=>x.d===k),dn=d.getDay()===0;
   const refs=kd[2].split(' · ').map(r=>{const m=r.match(/^((?:\d )?[A-Za-z]+) (.+)$/),b=m&&KBOOK[m[1]];return b?`<a data-rd="${r}" data-url="${KBIB}${b[0]}/${m[2].split(',')[0]}" href="#">${LANG==='fr'?b[2]:m[1]} ${m[2].replace('einde',tr('einde','fin'))}</a>`:r}).join('');
   const mis=dn&&PAR.mis.find(m=>m[0]==='Zondag');
-  return`<section class="zcard"><div class="zl"><span class="ndate"><b>${d.getDate()}</b>${monN(d.getMonth()).slice(0,3)}</span><div><small>${dn?tr('Deze zondag','Ce dimanche'):tr('Volgende viering','Prochaine célébration')}${mis?` · Qurbana ${mis[1]}`:''}</small><h3>${tr(kd[0],kd[1])}</h3><div class="zrefs">${refs}</div></div></div>${h?`<a class="btn zbtn" href="#homilieen">${tr('Lees de homilie','Lire l’homélie')} →</a>`:''}</section>`}
+  return`<section class="zcard"><div class="zl"><span class="ndate"><b>${d.getDate()}</b>${monN(d.getMonth()).slice(0,3)}</span><div><small>${dn?tr('Deze zondag','Ce dimanche'):tr('Volgende viering','Prochaine célébration')}${mis?` · Qurbana ${mis[1]}`:''}</small><h3>${tr(kd[0],kd[1])}</h3><div class="zrefs">${refs}</div></div></div><div class="zact">${h?`<a class="btn zbtn" href="#homilieen">${tr('Lees de homilie','Lire l’homélie')} →</a>`:''}${dn?calBtns(calEv('Qurbana – '+tr(kd[0],kd[1]).split(' · ')[0],k,null,mis?mis[1]:'10:00','11:30',tr('Lezingen: ','Lectures : ')+kd[2],PADDR)):''}</div></section>`}
 const AANV=[['mis','Misintentie','Intention de messe','kaars'],['doop','Doopsel','Baptême','water'],['huw','Huwelijk','Mariage','kelk'],['zk','Ziekenbezoek of ziekenzalving','Visite ou onction des malades','hart'],['beg','Begrafenis','Funérailles','kruis'],['and','Andere vraag','Autre question','duif']];
 function viewAanv(pre){setTab('aanvragen');
   app.innerHTML=parHead(tr('Aanvragen','Demandes'),tr('Kies wat je wilt aanvragen en vul kort in. Je e-mailprogramma opent met een kant-en-klaar bericht aan Abuna David; je verstuurt het zelf. Er wordt niets op deze site bewaard.','Choisis ta demande et complète brièvement. Ton programme de messagerie s’ouvre avec un message prêt pour Abouna David ; tu l’envoies toi-même. Rien n’est conservé sur ce site.'))+`
@@ -1018,7 +1021,7 @@ function viewVasten(){setTab('groep');$('#crumb').innerHTML=`<a href="#home">⌂
   const cur=inFast(t),nxt=VASTEN.find(v=>v[0]>t);
   app.innerHTML=parHead(tr('Vasten','Jeûne'),tr('De vastentijden van onze Kerk dit jaar.','Les temps de jeûne de notre Église cette année.'))+
   `${cur?`<div class="zcard vnow"><div><small>${tr('Nu bezig','En cours')}</small><h3>${tr(cur[2],cur[3])}</h3></div></div>`:nxt?`<div class="zcard vnow"><div><small>${tr('Volgende vasten','Prochain jeûne')} · ${tr('over','dans')} ${Math.round((pd(nxt[0])-today())/864e5)} ${tr('dagen','jours')}</small><h3>${tr(nxt[2],nxt[3])}</h3></div></div>`:''}
-   <div class="nlist">${VASTEN.map(v=>`<article class="ncard${v[1]<t?' past':''}${cur===v?' up':''}"><div class="ndate vd"><b>${pd(v[0]).getDate()}</b>${monN(pd(v[0]).getMonth()).slice(0,3)}</div><div><h3>${tr(v[2],v[3])}</h3><p class="psm">${v[0]===v[1]?fmt(v[0]):fmt(v[0])+' – '+fmt(v[1])}</p><p>${tr(v[4],v[5])}</p></div></article>`).join('')}</div>
+   <div class="nlist">${VASTEN.map(v=>`<article class="ncard${v[1]<t?' past':''}${cur===v?' up':''}"><div class="ndate vd"><b>${pd(v[0]).getDate()}</b>${monN(pd(v[0]).getMonth()).slice(0,3)}</div><div><h3>${tr(v[2],v[3])}</h3><p class="psm">${v[0]===v[1]?fmt(v[0]):fmt(v[0])+' – '+fmt(v[1])}</p><p>${tr(v[4],v[5])}</p>${v[1]>=t?calBtns(calEv(tr(v[2],v[3]),v[0],v[1],null,null,tr(v[4],v[5]),'')):''}</div></article>`).join('')}</div>
    <section class="pcard" style="margin-top:18px;max-width:820px"><h3>${ICON.kaars} ${tr('Hoe vasten we?','Comment jeûnons-nous ?')}</h3><ul class="vrl">${VREGEL[LANG==='fr'?'fr':'nl'].map(x=>`<li>${x}</li>`).join('')}</ul></section>`}
 /* ---------- parochieleven ---------- */
 const GROUPS={
@@ -1038,7 +1041,7 @@ const GROUPS={
   tnl:'Naast de vieringen komen we ook samen om te ontmoeten, te feesten en elkaar te helpen.',
   tfr:'En plus des célébrations, nous nous retrouvons aussi pour nous rencontrer, faire la fête et nous entraider.',when:'act',joinnl:'Heb je een idee of wil je helpen?',joinfr:'Tu as une idée ou tu veux aider ?'}
 };
-const ACT=[ // [datum JJJJ-MM-DD, titel NL, titel FR, info NL, info FR]
+const ACT=[ // [datum JJJJ-MM-DD, titel NL, titel FR, info NL, info FR, beginuur 'HH:MM', einduur, plaats]
 ];
 const GTIMES={koor:'',diakens:''}; // bv. 'Zaterdag 18:00 in de kerk'
 function viewGroup(k){const g=GROUPS[k];if(!g)return viewHome();setTab('groep');
@@ -1046,7 +1049,7 @@ function viewGroup(k){const g=GROUPS[k];if(!g)return viewHome();setTab('groep');
   let extra='';
   if(g.when==='communie')extra=`<div class="sask"><b>${tr('Eerste communie','Première communion')}</b><br>${tr('Voor kinderen van 8-9 jaar: elke woensdag van 17:00 tot 19:30, van december tot mei.','Pour les enfants de 8-9 ans : chaque mercredi de 17h00 à 19h30, de décembre à mai.')}<br><a class="ghost plink" href="#eerste-communie">${tr('Naar de communievoorbereiding','Vers la préparation')}</a></div>`;
   else if(g.when==='act'){const t=iso(today()),up=ACT.filter(a=>a[0]>=t).sort((a,b)=>a[0]<b[0]?-1:1);
-    extra=up.length?`<div class="nlist">${up.map(a=>{const d=pd(a[0]);return`<article class="ncard"><div class="ndate"><b>${d.getDate()}</b>${monN(d.getMonth()).slice(0,3)}</div><div><h3>${tr(a[1],a[2])}</h3><p>${tr(a[3],a[4])}</p></div></article>`}).join('')}</div>`:`<p class="psm">${tr('Er staan op dit moment geen activiteiten gepland. Kijk binnenkort terug.','Aucune activité n’est prévue pour le moment. Reviens bientôt.')}</p>`}
+    extra=up.length?`<div class="nlist">${up.map(a=>{const d=pd(a[0]);return`<article class="ncard"><div class="ndate"><b>${d.getDate()}</b>${monN(d.getMonth()).slice(0,3)}</div><div><h3>${tr(a[1],a[2])}</h3><p>${tr(a[3],a[4])}</p>${calBtns(calEv(tr(a[1],a[2]),a[0],null,a[5]||null,a[6]||null,tr(a[3],a[4]),a[7]||PADDR))}</div></article>`}).join('')}</div>`:`<p class="psm">${tr('Er staan op dit moment geen activiteiten gepland. Kijk binnenkort terug.','Aucune activité n’est prévue pour le moment. Reviens bientôt.')}</p>`}
   else if(GTIMES[k])extra=`<div class="sask"><b>${tr('Wanneer','Quand')}</b><br>${GTIMES[k]}</div>`;
   app.innerHTML=`<div class="sdet" style="--c:var(--gold)"><div class="sdh">${ICON[g.i]||''}<h2 class="h2">${tr(g.nl,g.fr)}</h2></div><p class="sdp">${tr(g.tnl,g.tfr)}</p>${extra}
    <p style="margin-top:16px">${tr(g.joinnl,g.joinfr)}</p><div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn plink" href="#aanvragen-and">${tr('Neem contact op','Prendre contact')}</a><a class="ghost plink" href="#praktisch">${tr('Contactgegevens','Coordonnées')}</a></div></div>`}
@@ -1587,6 +1590,29 @@ function openRead(ref,url){const L_=LANG==='fr'?'fr':'nl',vs=(BIBLE[L_]||{})[ref
   m.hidden=false;document.body.style.overflow='hidden';m.querySelector('.rdt').scrollTop=0}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-rd]');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();openRead(a.dataset.rd,a.dataset.url)});
 document.addEventListener('keydown',e=>{const m=$('#rdm');if(e.key==='Escape'&&m&&!m.hidden){m.hidden=true;document.body.style.overflow=''}});
+
+/* ---------- agenda-knoppen ---------- */
+const PADDR='Sint-Libertuskerk, Nekkerspoelstraat 360, 2800 Mechelen';
+const AGENDA_URL='sint-efrem.netlify.app/agenda.ics';
+function icsEsc(t){return String(t).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n')}
+function calEv(title,d1,d2,t1,t2,desc,loc){return{title,d1,d2:d2||d1,t1,t2,desc:desc||'',loc:loc||''}}
+function gUrl(e){const D=x=>x.replace(/-/g,'');let dates;
+  if(e.t1)dates=D(e.d1)+'T'+e.t1.replace(':','')+'00/'+D(e.d1)+'T'+e.t2.replace(':','')+'00';
+  else{const n=pd(e.d2);n.setDate(n.getDate()+1);dates=D(e.d1)+'/'+D(iso(n))}
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title)+'&dates='+dates+'&ctz=Europe/Brussels&details='+encodeURIComponent(e.desc)+'&location='+encodeURIComponent(e.loc)}
+function icsFile(e){const D=x=>x.replace(/-/g,'');let a,b;
+  if(e.t1){a='DTSTART;TZID=Europe/Brussels:'+D(e.d1)+'T'+e.t1.replace(':','')+'00';b='DTEND;TZID=Europe/Brussels:'+D(e.d1)+'T'+e.t2.replace(':','')+'00'}
+  else{const n=pd(e.d2);n.setDate(n.getDate()+1);a='DTSTART;VALUE=DATE:'+D(e.d1);b='DTEND;VALUE=DATE:'+D(iso(n))}
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sint-Efrem Mechelen//NL','BEGIN:VEVENT','UID:'+D(e.d1)+'-'+Math.random().toString(36).slice(2)+'@sint-efrem','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',a,b,'SUMMARY:'+icsEsc(e.title),'DESCRIPTION:'+icsEsc(e.desc),'LOCATION:'+icsEsc(e.loc),'END:VEVENT','END:VCALENDAR'].join('\r\n')}
+const CALS=[];
+function calBtns(e){CALS.push(e);const i=CALS.length-1;
+  return `<div class="calb"><span>${tr('Zet in je agenda','Ajouter à l’agenda')}:</span><a href="${gUrl(e)}" target="_blank" rel="noopener">Google</a><button type="button" data-ics="${i}">Apple / Outlook</button></div>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-ics]');if(!b)return;const e=CALS[+b.dataset.ics];if(!e)return;
+  const blob=new Blob([icsFile(e)],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download=(e.title.replace(/[^\wÀ-ÿ -]/g,'').trim().slice(0,40)||'activiteit')+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500)});
+function subscribeHTML(){return `<section class="pcard subs"><h3>${ICON.ster} ${tr('Parochieagenda in je eigen agenda','L’agenda paroissial dans ton agenda')}</h3><p>${tr('Abonneer je één keer: alle zondagsmissen, feesten en vastentijden verschijnen vanzelf in je agenda, en wijzigingen komen automatisch mee.','Abonne-toi une seule fois : toutes les messes du dimanche, fêtes et temps de jeûne apparaissent automatiquement dans ton agenda, et les changements suivent.')}</p>
+ <div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn plink" href="webcal://${AGENDA_URL}">${tr('iPhone / Apple Agenda','iPhone / Agenda Apple')}</a><a class="ghost plink" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent('webcal://'+AGENDA_URL)}" target="_blank" rel="noopener">Google Agenda</a></div>
+ <p class="psm">${tr('Outlook of een andere agenda: voeg een agenda toe "via internet" met dit adres:','Outlook ou un autre agenda : ajoute un agenda « depuis Internet » avec cette adresse :')}<br><code>https://${AGENDA_URL}</code></p></section>`}
 function readHTML(s){return s.split(' · ').map(r=>{const m=r.match(/^((?:\d )?[A-Za-z]+) (.+)$/);if(!m)return'';const b=KBOOK[m[1]];if(!b)return`<span class="krd">${r}</span>`;
   const kind=OTB.includes(m[1])?tr('Lezing uit het Oude Testament','Lecture de l’Ancien Testament'):GOSB.includes(m[1])?tr('Evangelie','Évangile'):tr('Lezing uit de brieven of Handelingen','Lecture des épîtres ou des Actes');
   const parts=m[2].split('; ').map((p,i)=>{const ch=p.split(',')[0];const v=p.replace('einde',tr('einde','fin'));return`<a data-rd="${r}" data-url="${KBIB}${b[0]}/${ch}" href="#">${i?'':(LANG==='fr'?b[2]:m[1])+' '}${v}</a>`}).join('; ');
@@ -1607,7 +1633,7 @@ function viewKal(){setTab('kalender');
   const AR=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
   const inVac=k=>KVAC.find(v=>k>=v[0]&&k<=v[1]);
   const detHTML=k=>{const d=pd(k),es=ev[k]||[],kd=KDAY[k],les=es.find(e=>e.ty==='l'),fe=es.find(e=>e.ty==='f'),va=inVac(k);
-    return`<h3 class="kdh">${dayN(d)} ${d.getDate()} ${monN(d.getMonth())} ${d.getFullYear()}</h3>${kd?`<p class="kln">${tr('Liturgische dag','Jour liturgique')}: <b>${tr(kd[0],kd[1])}</b></p>`:fe?`<p class="kln"><b>${fe.t}</b></p>`:''}${kd&&kd[2]?`<p class="klh">${tr('Lezingen van de dag · klik om de tekst te lezen','Lectures du jour · clique pour lire le texte')}</p>${readHTML(kd[2])}<p class="kls">${tr('Klik op een lezing om de tekst hier te lezen (Statenvertaling).','Clique sur une lecture pour lire le texte ici.')}</p>`:''}${es.filter(e=>e.ty==='s'&&e.sm).map(e=>`<p class="kls">${e.sm}</p>`).join('')}${va?`<p class="kvac">${tr(va[2],va[3])} · ${tr('geen les','pas de leçon')}</p>`:''}${inFast(k)?`<p class="kfast">${tr('Vastendag','Jour de jeûne')}: ${tr(inFast(k)[2],inFast(k)[3])} · <a href="#vasten">${tr('meer over vasten','en savoir plus')}</a></p>`:''}${les?`<a class="btn kles" href="#les-${les.n}">${tr('Naar','Vers la')} ${les.t} →</a>`:''}${HOM.find(h=>h.d===k)?`<a class="ghost plink" href="#homilieen" style="margin-left:8px">${tr('Lees de homilie','Lire l’homélie')} →</a>`:''}${!kd&&!fe&&!les&&!va?`<p class="kls">${tr('Geen bijzondere viering op deze dag.','Pas de célébration particulière ce jour-là.')}</p>`:''}`};
+    return`<h3 class="kdh">${dayN(d)} ${d.getDate()} ${monN(d.getMonth())} ${d.getFullYear()}</h3>${kd?`<p class="kln">${tr('Liturgische dag','Jour liturgique')}: <b>${tr(kd[0],kd[1])}</b></p>`:fe?`<p class="kln"><b>${fe.t}</b></p>`:''}${kd&&kd[2]?`<p class="klh">${tr('Lezingen van de dag · klik om de tekst te lezen','Lectures du jour · clique pour lire le texte')}</p>${readHTML(kd[2])}<p class="kls">${tr('Klik op een lezing om de tekst hier te lezen (Statenvertaling).','Clique sur une lecture pour lire le texte ici.')}</p>`:''}${es.filter(e=>e.ty==='s'&&e.sm).map(e=>`<p class="kls">${e.sm}</p>`).join('')}${va?`<p class="kvac">${tr(va[2],va[3])} · ${tr('geen les','pas de leçon')}</p>`:''}${(()=>{const d=pd(k);if(d.getDay()===0)return calBtns(calEv('Qurbana – '+(kd?tr(kd[0],kd[1]).split(' · ')[0]:tr('Zondagsmis','Messe du dimanche')),k,null,'10:00','11:30',(kd&&kd[2]?tr('Lezingen: ','Lectures : ')+kd[2]:'')+'\nChaldeeuwse Kerk Sint-Efrem',PADDR));if(kd||fe)return calBtns(calEv(kd?tr(kd[0],kd[1]):fe.t,k,null,null,null,'Chaldeeuwse Kerk Sint-Efrem Mechelen',PADDR));return ''})()}${inFast(k)?`<p class="kfast">${tr('Vastendag','Jour de jeûne')}: ${tr(inFast(k)[2],inFast(k)[3])} · <a href="#vasten">${tr('meer over vasten','en savoir plus')}</a></p>`:''}${les?`<a class="btn kles" href="#les-${les.n}">${tr('Naar','Vers la')} ${les.t} →</a>`:''}${HOM.find(h=>h.d===k)?`<a class="ghost plink" href="#homilieen" style="margin-left:8px">${tr('Lees de homilie','Lire l’homélie')} →</a>`:''}${!kd&&!fe&&!les&&!va?`<p class="kls">${tr('Geen bijzondere viering op deze dag.','Pas de célébration particulière ce jour-là.')}</p>`:''}`};
   const m=MONS[window.KMI],y=m.getFullYear(),mo=m.getMonth(),first=new Date(y,mo,1),start=new Date(y,mo,1-first.getDay());
   let cells='';for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);if(i>=35&&d.getMonth()!==mo)break;const k=iso(d),out=d.getMonth()!==mo,es=out?[]:(ev[k]||[]),kd=KDAY[k],va=!out&&inVac(k);
     const lines=out?'':[kd&&!es.some(e=>e.ty==='f')?`<span class="${kd[2]?'gs':'gm'}">${tr(kd[0],kd[1])}</span>`:'',...es.filter(e=>e.ty==='f').map(e=>`<span class="gf">${e.t}</span>`),...es.filter(e=>e.ty==='l').map(e=>`<span class="gl">${tr('Les','Leçon')} ${e.n}</span>`),va&&k===va[0]?`<span class="gv">${tr(va[2],va[3])}</span>`:''].join('');
@@ -1627,6 +1653,7 @@ function viewKal(){setTab('kalender');
   <div class="kband">${band}<i style="left:${nowPos}%" title="${tr('Vandaag','Aujourd’hui')}"></i></div>
   <div class="kleg"><span class="lsun">${tr('Zondag met lezingen','Dimanche avec lectures')}</span><span class="lf">${tr('Feest','Fête')}</span><span class="ll">${tr('Les op woensdag','Leçon du mercredi')}</span><span class="lv">${tr('Schoolvakantie','Vacances scolaires')}</span><span class="lfa">${tr('Vastendag','Jour de jeûne')}</span></div>
   ${months}
+  ${subscribeHTML()}
   <p class="sub" style="margin-top:20px;font-size:14px">${tr('De data zijn berekend volgens de regels van de Chaldeeuwse kalender, met Pasen op 28 maart 2027. Kijk ze na met de kalender van de parochie of de officiële kalender op chaldeanchurch.org.','Les dates sont calculées selon les règles du calendrier chaldéen, avec Pâques le 28 mars 2027. Vérifie-les avec le calendrier de la paroisse ou le calendrier officiel sur chaldeanchurch.org.')}</p>`;
   const sel=k=>{app.querySelectorAll('.gc').forEach(c=>c.classList.toggle('sel',c.dataset.k===k));$('#gdet').innerHTML=detHTML(k)};
   app.querySelectorAll('.gc:not(.out)').forEach(c=>c.onclick=()=>{sel(c.dataset.k);if(innerWidth<700)$('#gdet').scrollIntoView({behavior:'smooth',block:'nearest'})});
