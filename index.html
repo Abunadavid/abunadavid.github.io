@@ -13,7 +13,7 @@
    PICTURE: het pad zelf met genummerde stenen; per les een glas-in-loodvenster met het symbool van de les
    COLOUR and TYPE: diepblauw #7b1420, goud #f2b632, robijn #d6336c, seizoenskleuren; Fredoka voor titels, Nunito voor tekst
    LAYOUT: kopband met naam en sterren, vaste tabbalk, daaronder pad, les, speelplein, gebeden of rugzak */
-:root{color-scheme:light dark;--bg:light-dark(#fbf4e3,#22080d);--ink:light-dark(#2b1416,#f6ecd9);--soft:light-dark(#7a5a52,#d9bfb0);--card:light-dark(#fffdf7,#3a1018);--tint:light-dark(#f8ecd2,#4a1a22);--line:light-dark(#ead9b3,#5a2530);--blue:#7b1420;--blt:light-dark(#7b1420,#ffd36b);--gold:#d9a92e;--ruby:#c0392b;--ok:#2f7d4f}
+:root{color-scheme:light dark;--bg:light-dark(#fbf4e3,#1b1310);--ink:light-dark(#2b1416,#f6ecd9);--soft:light-dark(#7a5a52,#d9bfb0);--card:light-dark(#fffdf7,#2a1e18);--tint:light-dark(#f8ecd2,#352720);--line:light-dark(#ead9b3,#4d3a2e);--blue:#7b1420;--blt:light-dark(#7b1420,#ffd36b);--gold:#d9a92e;--ruby:#c0392b;--ok:#2f7d4f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -22,6 +22,27 @@ button{font-size:17px;cursor:pointer;border:0;border-radius:16px;min-height:46px
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .wrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,14px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- sobere parochiestijl (niet in het communiedeel) ---- */
+:root{--serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;--bord:light-dark(#7b1420,#e8c56a)}
+.brand h1{font-family:var(--serif)!important;font-weight:700;letter-spacing:.01em}
+body.nocom .h2,body.nocom .hhero h2,body.nocom main h3,body.nocom .gtitle,body.nocom .kdh,body.nocom .ncard h3,body.nocom .zcard h3{font-family:var(--serif)!important;font-weight:700;letter-spacing:.01em}
+body.nocom .hhero h2{color:var(--bord)}
+body.nocom .tile{background:var(--card)!important;color:var(--ink);border:2px solid var(--gold);box-shadow:0 5px 0 var(--gold)}
+body.nocom .tile b{font-family:var(--serif);font-weight:700;color:var(--bord);font-size:24px}
+body.nocom .tile small{color:var(--soft);opacity:1}
+body.nocom .tile svg{background:light-dark(#f8ecd2,#3a2a20);box-shadow:0 0 0 2px var(--gold)}
+body.nocom .tile:hover{background:light-dark(#fff8e8,#33251d)!important}
+body.nocom .zcard{border-color:var(--gold)}
+/* kalender in bordeaux en goud */
+body.nocom .gdays{background:#7b1420}
+body.nocom .gtitle{color:var(--bord)}
+body.nocom .gm1.on{background:#7b1420;border-color:#7b1420}
+body.nocom .gs,body.nocom .gf,body.nocom .gsun{color:var(--bord)}
+body.nocom .gc.sel{outline-color:var(--gold)}
+body.nocom .kleg .lsun::before{background:#7b1420}
+body.nocom .gsun a{color:var(--ink)}
+body.ishome .tiles{grid-template-columns:repeat(3,1fr);max-width:900px}@media(max-width:700px){body.ishome .tiles{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){body.nocom .tiles{gap:12px}body.nocom .tile{min-height:150px;padding:16px 10px}body.nocom .tile svg{width:48px;height:48px}body.nocom .tile b{font-size:18px}body.nocom .tile small{font-size:12px}body.nocom .tiles:not(.big){grid-template-columns:repeat(2,1fr)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
