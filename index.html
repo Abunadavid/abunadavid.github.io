@@ -854,7 +854,7 @@ const tileH=(h,i,c,t,sm)=>`<a class="tile" href="#${h}" style="background:${c}">
 const PAR={
  adres:'Nekkerspoelstraat 360, 2800 Mechelen',
  mis:[['Zondag','10:00','Qurbana (heilige mis)','Qurbana (sainte messe)']],
- tel:'+32 487 93 84 47', mail:'karaman.enderuz@mail.be', priester:'Abuna David', contact:'Enderuz Karaman'
+ tel:'+32 487 93 84 47', mail:'abunadavid@mail.be', priester:'Abuna David', contact:'Enderuz Karaman'
 };
 const NEWS=[ // [datum, titel NL, titel FR, tekst NL, tekst FR]
  ['2026-12-09','Communievoorbereiding gestart','La préparation à la communion a commencé','Elke woensdag van 17:00 tot 19:30 komen de kinderen samen, tot mei 2027.','Chaque mercredi de 17h00 à 19h30, les enfants se retrouvent, jusqu’en mai 2027.'],
@@ -957,7 +957,7 @@ function sundayHTML(){const t=today();const k=Object.keys(KDAY).sort().find(x=>x
   return`<section class="zcard"><div class="zl"><span class="ndate"><b>${d.getDate()}</b>${monN(d.getMonth()).slice(0,3)}</span><div><small>${dn?tr('Deze zondag','Ce dimanche'):tr('Volgende viering','Prochaine célébration')}${mis?` · Qurbana ${mis[1]}`:''}</small><h3>${tr(kd[0],kd[1])}</h3><div class="zrefs">${refs}</div></div></div>${h?`<a class="btn zbtn" href="#homilieen">${tr('Lees de homilie','Lire l’homélie')} →</a>`:''}</section>`}
 const AANV=[['mis','Misintentie','Intention de messe','kaars'],['doop','Doopsel','Baptême','water'],['huw','Huwelijk','Mariage','kelk'],['zk','Ziekenbezoek of ziekenzalving','Visite ou onction des malades','hart'],['beg','Begrafenis','Funérailles','kruis'],['and','Andere vraag','Autre question','duif']];
 function viewAanv(pre){setTab('aanvragen');
-  app.innerHTML=parHead(tr('Aanvragen','Demandes'),tr('Kies wat je wilt aanvragen en vul kort in. Je e-mailprogramma opent met een kant-en-klaar bericht aan ${PAR.contact}; je verstuurt het zelf. Er wordt niets op deze site bewaard.','Choisis ta demande et complète brièvement. Ton programme de messagerie s’ouvre avec un message prêt pour ${PAR.contact} ; tu l’envoies toi-même. Rien n’est conservé sur ce site.'))+`
+  app.innerHTML=parHead(tr('Aanvragen','Demandes'),tr('Kies wat je wilt aanvragen en vul kort in. Je e-mailprogramma opent met een kant-en-klaar bericht aan '+PAR.contact+'; je verstuurt het zelf. Er wordt niets op deze site bewaard.','Choisis ta demande et complète brièvement. Ton programme de messagerie s’ouvre avec un message prêt pour '+PAR.contact+' ; tu l’envoies toi-même. Rien n’est conservé sur ce site.'))+`
   <div class="avk">${AANV.map((a,i)=>`<button class="avb${i?'':' on'}" data-k="${a[0]}">${ICON[a[3]]||''}<span>${tr(a[1],a[2])}</span></button>`).join('')}</div>
   <form class="avf pcard" onsubmit="return false"><label>${tr('Je naam','Ton nom')}<input id="avn" autocomplete="name"></label><label>${tr('Telefoon','Téléphone')}<input id="avt" type="tel" autocomplete="tel"></label><label id="avdl">${tr('Gewenste datum','Date souhaitée')}<input id="avd" type="date"></label><label class="full"><span id="avml"></span><textarea id="avm" rows="4"></textarea></label>
   <div class="full row"><button class="btn" id="avgo" type="button">${tr('Open de e-mail','Ouvrir l’e-mail')} ✉</button><span class="psm">${tr('Liever bellen?','Tu préfères appeler ?')} <a href="tel:${PAR.tel.replace(/\s/g,'')}">${PAR.tel}</a></span></div></form>`;
