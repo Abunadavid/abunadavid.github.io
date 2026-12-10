@@ -103,8 +103,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .rdf{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 16px;border-top:2px solid var(--line);font-size:13px;color:var(--soft)}.rdf a{color:var(--blt);font-weight:700}:root[data-theme=dark] .rdf a{color:var(--gold)}
 @media(max-width:600px){#rdm{padding:0}.rdb{max-height:100vh;height:100vh;border-radius:0}.rdt{font-size:17px;padding:14px 16px}}
 .sdet{max-width:760px;background:var(--card);border:2px solid var(--line);border-top:10px solid var(--c);border-radius:24px;padding:20px 24px}.sdh{display:flex;align-items:center;gap:14px}.sdh svg{width:60px;height:60px;flex:none}.sdh .h2{margin:0}.sdp{font-size:18px;line-height:1.6}
-#lgz{position:fixed;inset:0;z-index:60;background:rgba(20,8,10,.82);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s;cursor:zoom-out}#lgz.on{opacity:1;pointer-events:auto}
-#lgz img{width:min(86vw,480px);height:auto;border-radius:50%;box-shadow:0 0 0 6px #f2b632,0 20px 60px rgba(0,0,0,.5);transform:scale(.85);transition:transform .25s}#lgz.on img{transform:scale(1)}
+#lgz{position:fixed;inset:0;z-index:60;background:rgba(20,8,10,.82);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s;padding:16px}.lgw{position:relative;background:var(--card);border-radius:24px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.lgx{position:absolute;top:10px;right:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--blue);color:#fff;font-size:20px;z-index:1}#lgz.on{opacity:1;pointer-events:auto}
+#lgz img{display:block;width:min(78vw,460px);height:auto;border-radius:50%;box-shadow:0 0 0 6px #f2b632}.lgw{transform:scale(.9);transition:transform .25s}#lgz.on .lgw{transform:scale(1)}
 .lwok{flex-direction:row!important;align-items:flex-start;gap:8px!important;font-weight:600!important}.lwok input{width:20px;height:20px;flex:none;margin-top:2px}
 .krl{list-style:none;padding:0;margin:0}.krl li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.krl li:first-child{border-top:0}.krl span{color:var(--soft)}
 nav.crumb{position:sticky;top:0;z-index:5;background:light-dark(#fffaf0,#2a0a10);border-bottom:2px solid var(--line)}
@@ -1657,7 +1657,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(LANG===b.
 
 /* ---------- logo vergroten ---------- */
 (()=>{const lg=document.querySelector('.brand img');if(!lg)return;lg.style.cursor='zoom-in';lg.setAttribute('role','button');lg.setAttribute('tabindex','0');
- const open=()=>{let o=$('#lgz');if(!o){o=document.createElement('div');o.id='lgz';o.innerHTML='<img src="logo.webp" alt="Logo Chaldeeuwse Kerk Sint-Efrem Mechelen">';document.body.appendChild(o);o.onclick=()=>o.classList.remove('on')}
+ const open=()=>{let o=$('#lgz');if(!o){o=document.createElement('div');o.id='lgz';o.innerHTML='<div class="lgw" role="dialog" aria-modal="true"><button class="lgx" aria-label="Sluiten">✕</button><img src="logo.webp" alt="Logo Chaldeeuwse Kerk Sint-Efrem Mechelen"></div>';document.body.appendChild(o);o.querySelector('.lgx').onclick=()=>o.classList.remove('on');o.onclick=e=>{if(e.target===o)o.classList.remove('on')}}
   o.classList.add('on')};
  lg.onclick=open;lg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
  document.addEventListener('keydown',e=>{const o=$('#lgz');if(e.key==='Escape'&&o)o.classList.remove('on')})})();
