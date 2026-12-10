@@ -103,6 +103,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .rdf{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 16px;border-top:2px solid var(--line);font-size:13px;color:var(--soft)}.rdf a{color:var(--blt);font-weight:700}:root[data-theme=dark] .rdf a{color:var(--gold)}
 @media(max-width:600px){#rdm{padding:0}.rdb{max-height:100vh;height:100vh;border-radius:0}.rdt{font-size:17px;padding:14px 16px}}
 .sdet{max-width:760px;background:var(--card);border:2px solid var(--line);border-top:10px solid var(--c);border-radius:24px;padding:20px 24px}.sdh{display:flex;align-items:center;gap:14px}.sdh svg{width:60px;height:60px;flex:none}.sdh .h2{margin:0}.sdp{font-size:18px;line-height:1.6}
+#lgz{position:fixed;inset:0;z-index:60;background:rgba(20,8,10,.82);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s;cursor:zoom-out}#lgz.on{opacity:1;pointer-events:auto}
+#lgz img{width:min(86vw,480px);height:auto;border-radius:50%;box-shadow:0 0 0 6px #f2b632,0 20px 60px rgba(0,0,0,.5);transform:scale(.85);transition:transform .25s}#lgz.on img{transform:scale(1)}
 nav.crumb{position:sticky;top:0;z-index:5;background:light-dark(#fffaf0,#2a0a10);border-bottom:2px solid var(--line)}
 nav.crumb:has(#crumb:empty){display:none}
 nav.crumb .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
@@ -1634,6 +1636,13 @@ function applyLang(){const fr=LANG==='fr';
   L=fr?FR.L:L_NL;BIB=fr?FR.BIB:BIB_NL;SEA=fr?FR.SEA:SEA_NL;TY=fr?FR.TY:TY_NL;CATCH=fr?FR.CATCH:CATCH_NL;RAAD=fr?FR.RAAD:RAAD_NL;GAMES=fr?FR.GAMES:GAMES_NL;LETTERS=fr?FR.LETTERS:LETTERS_NL;
   ALLMC=L.flatMap(l=>l.ex.filter(e=>e.k==='mc').flatMap(e=>e.q));paintStatic()}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(LANG===b.dataset.l)return;LANG=b.dataset.l;save.lang=LANG;store();applyLang();route()});
+
+/* ---------- logo vergroten ---------- */
+(()=>{const lg=document.querySelector('.brand img');if(!lg)return;lg.style.cursor='zoom-in';lg.setAttribute('role','button');lg.setAttribute('tabindex','0');
+ const open=()=>{let o=$('#lgz');if(!o){o=document.createElement('div');o.id='lgz';o.innerHTML='<img src="logo.webp" alt="Logo Chaldeeuwse Kerk Sint-Efrem Mechelen">';document.body.appendChild(o);o.onclick=()=>o.classList.remove('on')}
+  o.classList.add('on')};
+ lg.onclick=open;lg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+ document.addEventListener('keydown',e=>{const o=$('#lgz');if(e.key==='Escape'&&o)o.classList.remove('on')})})();
 window.addEventListener('hashchange',route);
 applyLang();totals();route();
 }
