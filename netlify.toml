@@ -14,3 +14,8 @@
   [headers.values]
     Content-Type = "text/calendar; charset=utf-8"
     Cache-Control = "max-age=3600"
+[[headers]]
+  for = "/communie.ics"
+  [headers.values]
+    Content-Type = "text/calendar; charset=utf-8"
+    Cache-Control = "max-age=3600"
