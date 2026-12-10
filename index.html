@@ -1608,8 +1608,10 @@ const CALS=[];
 function calBtns(e){CALS.push(e);const i=CALS.length-1;
   return `<div class="calb"><span>${tr('Zet in je agenda','Ajouter à l’agenda')}:</span><a href="${gUrl(e)}" target="_blank" rel="noopener">Google</a><button type="button" data-ics="${i}">Apple / Outlook</button></div>`}
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-ics]');if(!b)return;const e=CALS[+b.dataset.ics];if(!e)return;
-  const blob=new Blob([icsFile(e)],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=u;a.download=(e.title.replace(/[^\wÀ-ÿ -]/g,'').trim().slice(0,40)||'activiteit')+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500)});
+  const name=(e.title.replace(/[^\wÀ-ÿ -]/g,'').trim().slice(0,40)||'activiteit')+'.ics',txt=icsFile(e);
+  const fallback=()=>{const blob=new Blob([txt],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500)};
+  if(window.DLNS){window.DLNS.save({filename:name,data:txt}).catch(()=>{})}else fallback()});
+if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{if(d)window.DLNS=d}).catch(()=>{})}
 function subscribeHTML(){return `<section class="pcard subs"><h3>${ICON.ster} ${tr('Parochieagenda in je eigen agenda','L’agenda paroissial dans ton agenda')}</h3><p>${tr('Abonneer je één keer: alle zondagsmissen, feesten en vastentijden verschijnen vanzelf in je agenda, en wijzigingen komen automatisch mee.','Abonne-toi une seule fois : toutes les messes du dimanche, fêtes et temps de jeûne apparaissent automatiquement dans ton agenda, et les changements suivent.')}</p>
  <div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn plink" href="webcal://${AGENDA_URL}">${tr('iPhone / Apple Agenda','iPhone / Agenda Apple')}</a><a class="ghost plink" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent('webcal://'+AGENDA_URL)}" target="_blank" rel="noopener">Google Agenda</a></div>
  <p class="psm">${tr('Outlook of een andere agenda: voeg een agenda toe "via internet" met dit adres:','Outlook ou un autre agenda : ajoute un agenda « depuis Internet » avec cette adresse :')}<br><code>https://${AGENDA_URL}</code></p></section>`}
