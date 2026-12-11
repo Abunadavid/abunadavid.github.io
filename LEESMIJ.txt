@@ -9,7 +9,7 @@ Wat zit erin
 
 Hoe online zetten
 1. Koop een domeinnaam, bv. sint-efrem.be (via een Belgische registrar, enkele euro's per jaar).
-2. Kies hosting met HTTPS. Gratis en eenvoudig: Netlify (sleep deze map naar app.netlify.com/drop)
+2. De site wordt gratis gehost via GitHub Pages: https://enderuzkaraman.github.io/Sint-Efrem/ (zie README.md).
    of Cloudflare Pages / GitHub Pages. Koppel daar je domeinnaam.
 3. Zet ALLE bestanden uit deze map in de hoofdmap van de site (niet alleen index.html).
 4. Open de site op de iPhone in Safari > Deel-icoon > Zet op beginscherm.
