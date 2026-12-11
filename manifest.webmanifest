@@ -2,6 +2,7 @@
  "name": "Chaldeeuwse Kerk Sint-Efrem Mechelen",
  "short_name": "Sint-Efrem",
  "description": "Parochie, kalender, lezingen en communievoorbereiding van de Chaldeeuwse Kerk Sint-Efrem Mechelen",
+ "id": "./",
  "start_url": "./#home",
  "scope": "./",
  "display": "standalone",
