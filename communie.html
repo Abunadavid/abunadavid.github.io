@@ -1315,7 +1315,7 @@ function viewPrivacy(){setTab('privacy');const S=(h,p)=>`<div class="pcard"><h3>
   </div>`}
 // ===== Punten 5-9: communie-app, zelf aanpasbare inhoud (Google Sheet), WhatsApp, rondleiding
 const APPMODE=window.APPMODE||'';
-const SITE=(/^https?:/.test(location.protocol)&&!/claude\.(ai|site)|claudeusercontent/.test(location.host))?location.origin+location.pathname.replace(/[^/]*$/,''):'https://enderuzkaraman.github.io/Sint-Efrem/';
+const SITE=(/^https?:/.test(location.protocol)&&!/claude\.(ai|site)|claudeusercontent/.test(location.host))?location.origin+location.pathname.replace(/[^/]*$/,''):'https://abunadavid.github.io/';
 // --- Zelf aanpasbaar: plak hier de gepubliceerde CSV-links van de Google Sheet (Bestand → Delen → Publiceren op internet → CSV)
 const FEED={nieuws:'',activiteiten:''};
 function csvParse(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()))}
@@ -1929,7 +1929,7 @@ document.addEventListener('keydown',e=>{const m=$('#rdm');if(e.key==='Escape'&&m
 
 /* ---------- agenda-knoppen ---------- */
 const PADDR='Sint-Libertuskerk, Nekkerspoelstraat 360, 2800 Mechelen';
-const AGENDA_URL='enderuzkaraman.github.io/Sint-Efrem/agenda.ics';
+const AGENDA_URL='abunadavid.github.io/agenda.ics';
 function icsEsc(t){return String(t).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n')}
 function calEv(title,d1,d2,t1,t2,desc,loc){return{title,d1,d2:d2||d1,t1,t2,desc:desc||'',loc:loc||''}}
 function gUrl(e){const D=x=>x.replace(/-/g,'');let dates;

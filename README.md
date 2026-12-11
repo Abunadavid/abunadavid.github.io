@@ -10,9 +10,9 @@ Website en app van de parochie: mistijden, liturgische kalender met lezingen, ho
 
 ## Publiceren met GitHub Pages (gratis)
 
-1. Ga op GitHub naar deze repository → **Settings** → **Pages**.
+1. Ga op GitHub naar deze repository (Abunadavid/abunadavid.github.io) → **Settings** → **Pages**.
 2. Kies bij *Source*: **Deploy from a branch**, branch **main**, map **/ (root)**, en klik **Save**.
-3. Na een minuut of twee staat de site op **https://enderuzkaraman.github.io/Sint-Efrem/** en de communie-app op **https://enderuzkaraman.github.io/Sint-Efrem/communie.html**.
+3. Na een minuut of twee staat de site op **https://abunadavid.github.io/** en de communie-app op **https://abunadavid.github.io/communie.html**.
 
 Let op: met een gratis GitHub-account werkt Pages alleen als de repository **openbaar** is (Settings → General → Danger Zone → Change visibility). In deze repository staan alleen de bestanden van de website zelf, geen persoonsgegevens. Met GitHub Pro (betalend) kan de repository privé blijven.
 
