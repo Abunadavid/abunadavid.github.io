@@ -614,6 +614,14 @@ body.noscroll{overflow:hidden}
 .stab{width:100%;font-size:14.5px}.stab td{padding:6px 4px}.stot td{font-weight:800;border-top:2px solid var(--line,#e6cf9a)}
 .sdel{min-height:32px!important;padding:2px 8px!important}
 .scart input{padding:10px;border-radius:10px;border:1.5px solid light-dark(#e6cf9a,#5a4630);font:inherit;background:light-dark(#fff,#2a2024);color:inherit}
+.simg{padding:0;border:0;overflow:hidden;cursor:zoom-in;position:relative;width:100%}
+.simg img{width:100%;height:100%;object-fit:cover;display:block}
+.simg.sm{cursor:default}.simg.sm img{border-radius:8px}
+.szi{position:absolute;right:6px;bottom:6px;background:rgba(255,255,255,.9);color:#7b1420;border-radius:8px;font-size:15px;line-height:1;padding:5px 6px;font-weight:700}
+.szoom{position:fixed;inset:0;z-index:3000;background:rgba(20,8,10,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px}
+.szoom img{max-width:min(94vw,900px);max-height:80vh;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.4);background:#fff}
+.szoom p{color:#fff;margin:0;font-weight:700;font-size:17px}
+.szx{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#7b1420;font-size:22px;font-weight:700;cursor:pointer}
 </style>
 <main><div class="wrap" id="app"></div></main>
 <footer id="foot">Chaldeeuwse Kerk Sint-Efrem Mechelen · Je sterren, tekeningen en medailles worden bewaard op dit toestel.</footer>
@@ -2142,14 +2150,10 @@ const SHOP=[ // [sleutel, NL, FR, prijs, opties NL, opties FR, beschrijving NL, 
  ['pet','Pet met logo','Casquette avec logo',10,null,null,'Witte pet met het logo van Sint-Efrem. Verstelbaar, één maat.','Casquette blanche avec le logo de Saint-Éphrem. Réglable, taille unique.'],
  ['tshirt','T-shirt met logo','T-shirt avec logo',10,['Kind 116','Kind 128','Kind 140','Kind 152','Kind 164','S','M','L','XL','XXL'],['Enfant 116','Enfant 128','Enfant 140','Enfant 152','Enfant 164','S','M','L','XL','XXL'],'Wit katoenen T-shirt met het logo op de borst. Kinder- en volwassenenmaten.','T-shirt blanc en coton avec le logo sur la poitrine. Tailles enfant et adulte.'],
  ['mok','Mok met logo','Tasse avec logo',10,null,null,'Witte mok (330 ml) met het logo, vaatwasbestendig.','Tasse blanche (330 ml) avec le logo, va au lave-vaisselle.'],
- ['rugzak','Rugzak met logo','Sac à dos avec logo',10,null,null,'Witte rugzak met het logo. Handig voor school en uitstappen.','Sac à dos blanc avec le logo. Pratique pour l’école et les excursions.'],
- ['tas','Draagtas met logo','Sac en tissu avec logo',10,null,null,'Witte katoenen draagtas met het logo, voor boodschappen of je kerkboek.','Sac blanc en coton avec le logo, pour les courses ou ton livre de prières.']];
-function shopImg(k){const L='<image href="logo.webp" ';return {
- pet:`<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="128" rx="80" ry="8" fill="#000" opacity=".08"/><path d="M40 95c0-38 27-62 60-62s60 24 60 62z" fill="#fff" stroke="#d8cdb5" stroke-width="2"/><path d="M100 33v62M70 40l10 55M130 40l-10 55" stroke="#d8cdb5" stroke-width="2"/><circle cx="100" cy="33" r="5" fill="#ece3d0"/><path d="M28 95h135c18 0 30 8 32 18-30 4-120 4-167-6z" fill="#f4efe4" stroke="#d8cdb5" stroke-width="2"/>${L}x="82" y="52" width="36" height="36"/></svg>`,
- tshirt:`<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M70 12l-40 20 12 30 18-8v86h80V54l18 8 12-30-40-20c-4 12-16 18-30 18s-26-6-30-18z" fill="#fff" stroke="#d8cdb5" stroke-width="2"/><path d="M70 12c4 12 16 18 30 18s26-6 30-18" fill="none" stroke="#d8cdb5" stroke-width="2"/>${L}x="108" y="44" width="30" height="30"/></svg>`,
- mok:`<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="95" cy="135" rx="55" ry="7" fill="#000" opacity=".08"/><path d="M150 55c22 0 22 45 0 45" fill="none" stroke="#e8e0cf" stroke-width="10"/><path d="M45 30h100v95c0 6-5 10-11 10H56c-6 0-11-4-11-10z" fill="#fff" stroke="#d8cdb5" stroke-width="2"/><ellipse cx="95" cy="30" rx="50" ry="6" fill="#f3eee2" stroke="#d8cdb5" stroke-width="2"/>${L}x="72" y="58" width="46" height="46"/></svg>`,
- rugzak:`<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M85 14h30c4 0 6 3 6 6v6H79v-6c0-3 2-6 6-6z" fill="none" stroke="#d8cdb5" stroke-width="5"/><rect x="55" y="24" width="90" height="116" rx="26" fill="#fff" stroke="#d8cdb5" stroke-width="2"/><rect x="68" y="84" width="64" height="44" rx="12" fill="#f6f1e6" stroke="#d8cdb5" stroke-width="2"/><path d="M68 98h64" stroke="#d8cdb5" stroke-width="2"/>${L}x="83" y="38" width="34" height="34"/></svg>`,
- tas:`<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M78 42c0-30 44-30 44 0" fill="none" stroke="#d8cdb5" stroke-width="5"/><path d="M50 42h100l-6 100H56z" fill="#fff" stroke="#d8cdb5" stroke-width="2"/>${L}x="76" y="66" width="48" height="48"/></svg>`}[k]||''}
+ ['rugzak','Rugzak met logo','Sac à dos avec logo',10,null,null,'Witte rugzak met koord (gymzak) met het logo. Handig voor school en uitstappen.','Sac à dos blanc à cordon avec le logo. Pratique pour l’école et les excursions.'],
+ ['tas','Draagtas met logo','Sac en tissu avec logo',10,null,null,'Katoenen draagtas (naturel) met het logo, voor boodschappen of je kerkboek.','Sac en coton (naturel) avec le logo, pour les courses ou ton livre de prières.']];
+function shopImg(k){return `<img src="shop/${k}-k.jpg" alt="" loading="lazy">`}
+function shopZoom(k,t){const o=document.createElement('div');o.className='szoom';o.setAttribute('role','dialog');o.innerHTML=`<button class="szx" aria-label="${tr('Sluiten','Fermer')}">✕</button><img src="shop/${k}.jpg" alt="${t}"><p>${t}</p>`;const cl=()=>{o.remove();document.removeEventListener('keydown',ek)};const ek=e=>{if(e.key==='Escape')cl()};o.onclick=e=>{if(e.target.tagName!=='IMG')cl()};document.addEventListener('keydown',ek);document.body.append(o);o.querySelector('.szx').focus()}
 let CART=[];try{CART=JSON.parse(localStorage.getItem('se-cart')||'[]')}catch(e){}
 const saveCart=()=>{try{localStorage.setItem('se-cart',JSON.stringify(CART))}catch(e){}};
 const eur=n=>'€ '+n.toFixed(2).replace('.',',');
@@ -2158,13 +2162,14 @@ function viewShop(){setTab('donaties');
   const draw=()=>{const tot=CART.reduce((a,c)=>a+c.p*c.n,0),cnt=CART.reduce((a,c)=>a+c.n,0);
   app.innerHTML=`
   <div class="dhead"><img src="logo.webp" alt="" width="90" height="90"><div><h2>${tr('Webshop Sint-Efrem','Boutique Saint-Éphrem')}</h2><p>${tr('Draag onze kerk mee! De opbrengst gaat volledig naar de projecten van de parochie.','Portez notre église avec vous ! Les bénéfices vont entièrement aux projets de la paroisse.')}</p></div></div>
-  <div class="shop">${SHOP.map(s=>`<div class="pcard sitem"><div class="simg">${shopImg(s[0])}</div><h3>${tr(s[1],s[2])}</h3><p class="psm">${tr(s[6],s[7])}</p><div class="sbuy"><b class="sprice">${eur(s[3])}</b>${s[4]?`<select class="ssz" data-k="${s[0]}" aria-label="${tr('Maat','Taille')}">${s[4].map((o,i)=>`<option value="${i}">${tr(o,s[5][i])}</option>`).join('')}</select>`:''}<button class="btn sadd" data-k="${s[0]}">${tr('In mandje','Au panier')}</button></div></div>`).join('')}</div>
+  <div class="shop">${SHOP.map(s=>`<div class="pcard sitem"><button class="simg sz" data-k="${s[0]}" data-t="${tr(s[1],s[2])}" aria-label="${tr('Vergroot','Agrandir')}: ${tr(s[1],s[2])}">${shopImg(s[0])}<span class="szi">⤢</span></button><h3>${tr(s[1],s[2])}</h3><p class="psm">${tr(s[6],s[7])}</p><div class="sbuy"><b class="sprice">${eur(s[3])}</b>${s[4]?`<select class="ssz" data-k="${s[0]}" aria-label="${tr('Maat','Taille')}">${s[4].map((o,i)=>`<option value="${i}">${tr(o,s[5][i])}</option>`).join('')}</select>`:''}<button class="btn sadd" data-k="${s[0]}">${tr('In mandje','Au panier')}</button></div></div>`).join('')}</div>
   <div class="pcard scart" id="scart"><h3>🛒 ${tr('Mijn mandje','Mon panier')}${cnt?` (${cnt})`:''}</h3>
    ${CART.length?`<table class="ptab stab">${CART.map((c,i)=>`<tr><td>${c.n} × ${tr(c.nl,c.fr)}</td><td class="nw">${eur(c.p*c.n)}</td><td><button class="ghost sdel" data-i="${i}" aria-label="${tr('Verwijder','Supprimer')}">✕</button></td></tr>`).join('')}<tr class="stot"><td>${tr('Totaal','Total')}</td><td class="nw">${eur(tot)}</td><td></td></tr></table>
    <label>${tr('Naam','Nom')}<input id="snm" autocomplete="name"></label><label>${tr('Telefoon','Téléphone')}<input id="stel" type="tel" autocomplete="tel"></label>
    <p class="psm">${tr('Je haalt je bestelling af in de kerk na de zondagsmis. Betalen kan bij het afhalen, of vooraf via overschrijving op','Tu retires ta commande à l’église après la messe du dimanche. Tu peux payer au retrait, ou à l’avance par virement sur')} <b class="nw">${DIBAN}</b> ${tr('met als mededeling','avec la communication')} <b>${tr('Webshop','Boutique')} + ${tr('je naam','ton nom')}</b>.</p>
    <div class="row"><button class="btn" id="ssend">${tr('Bestelling versturen','Envoyer la commande')} ✉</button><button class="ghost" id="sclr">${tr('Mandje leegmaken','Vider le panier')}</button></div><p class="psm" id="smsg" aria-live="polite"></p>`
    :`<p class="psm">${tr('Je mandje is nog leeg.','Ton panier est encore vide.')}</p>`}</div>`;
+  app.querySelectorAll('.sz').forEach(b=>b.onclick=()=>shopZoom(b.dataset.k,b.dataset.t));
   app.querySelectorAll('.sadd').forEach(b=>b.onclick=()=>{const s=SHOP.find(x=>x[0]===b.dataset.k),sel=app.querySelector(`.ssz[data-k="${s[0]}"]`),o=sel?+sel.value:-1;
    const nl=s[1]+(o>=0?' – '+s[4][o]:''),fr=s[2]+(o>=0?' – '+s[5][o]:''),id=s[0]+':'+o,ex=CART.find(c=>c.id===id);if(ex)ex.n++;else CART.push({id,nl,fr,p:s[3],n:1});saveCart();draw();$('#scart').scrollIntoView({behavior:'smooth',block:'start'})});
   app.querySelectorAll('.sdel').forEach(b=>b.onclick=()=>{const c=CART[+b.dataset.i];if(c.n>1)c.n--;else CART.splice(+b.dataset.i,1);saveCart();draw()});
