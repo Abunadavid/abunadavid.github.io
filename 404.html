@@ -570,6 +570,28 @@ body.noscroll{overflow:hidden}
 .dpc{display:flex;flex-direction:column;gap:8px}.dpc>svg{width:56px;height:56px}.dpc h3{margin:0}.dpc p{margin:0;line-height:1.5;flex:1}
 .dpc .dgo{align-self:flex-start;margin-top:4px}
 .dbar{height:12px;border-radius:99px;background:light-dark(#efe3c6,#4a3a2a);overflow:hidden}.dbar span{display:block;height:100%;background:var(--gold,#f2b632)}
+/* compacte Steun ons-pagina */
+.dhead{flex-direction:row!important;text-align:left!important;gap:14px!important;padding:14px 16px!important;border-radius:18px!important;margin-bottom:12px!important}
+.dhead img{width:52px!important;height:52px!important}
+.dhead h2{font-size:22px!important;margin:2px 0 2px!important}
+.dhead p{font-size:14px!important;line-height:1.4}
+.dhead .dtag{display:none}.dhead .dsig{display:none}
+.dproj{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important;gap:8px!important;margin-bottom:14px!important}
+.dpc{padding:12px!important;gap:4px!important;border-radius:14px!important}
+.dpc>svg{width:32px!important;height:32px!important}
+.dpc h3{font-size:16px!important;line-height:1.2}
+.dpc p{font-size:13px!important;line-height:1.35!important}
+.dpc .dgo{padding:6px 10px!important;min-height:36px!important;font-size:13px!important;border-radius:10px!important}
+.dgrid .box{padding:14px!important}
+.dgrid .box h3{font-size:16px!important;margin-top:12px!important}.dgrid .box h3:first-child{margin-top:0!important}
+.dgrid .box p{font-size:14px}
+.dopt{gap:6px!important}.dopt button{padding:5px 10px!important;font-size:13.5px!important;min-height:36px}
+.dqr img{width:min(100%,170px)!important;padding:4px!important;border-width:3px!important}
+.damt{font-size:20px!important;margin:6px 0 0!important}
+.drow{padding:6px 0!important}.drow span{width:100px!important;font-size:13.5px}.drow b{font-size:15px!important}
+.drow button{min-height:34px!important;padding:4px 10px!important;font-size:13px}
+.dgrid~.box h3{font-size:17px!important;line-height:1.25}.dgrid~.box{padding:14px!important}
+.dpc h3{overflow-wrap:anywhere}
 </style>
 <main><div class="wrap" id="app"></div></main>
 <footer id="foot">Chaldeeuwse Kerk Sint-Efrem Mechelen · Je sterren, tekeningen en medailles worden bewaard op dit toestel.</footer>
@@ -2076,12 +2098,12 @@ const DQR={"ipad-10": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcgAAAHICAI
 const DIBAN='BE37 2300 5396 1928',DNAME='Chaldeeuwse Kerk Sint-Efrem Mechelen';
 const DPURP={gift:['Vrije gift aan de parochie','Don libre à la paroisse','Gift parochie Sint-Efrem'],ipad:['Project: iPads voor de jongeren','Projet : iPads pour les jeunes','Project iPads jongeren'],banneux:['Project: uitstap naar Banneux','Projet : excursion à Banneux','Project uitstap Banneux'],comm:['Bijdrage communievoorbereiding','Contribution à la préparation','Bijdrage communievoorbereiding 2027']};
 const DPROJ=[ // [sleutel, icoon, titel NL, titel FR, tekst NL, tekst FR, doelbedrag (getal of null), al ingezameld (getal of null)]
- ['ipad','tablet','iPads voor de jongeren','Des iPads pour les jeunes','We willen iPads kopen voor de catechese en de communievoorbereiding. Zo kunnen de kinderen en jongeren met de lessen, de kinderbijbel en de gebeden werken, ook als ze thuis geen tablet hebben.','Nous voulons acheter des iPads pour la catéchèse et la préparation à la communion. Ainsi, les enfants et les jeunes peuvent travailler avec les leçons, la Bible des enfants et les prières, même s’ils n’ont pas de tablette à la maison.',null,null],
- ['banneux','bus','Uitstap naar Banneux','Excursion à Banneux','Een bedevaart met onze gemeenschap naar het Mariaheiligdom van Banneux. Met uw steun houden we de bus en de dag betaalbaar, zodat elk gezin mee kan.','Un pèlerinage avec notre communauté au sanctuaire marial de Banneux. Grâce à votre soutien, le bus et la journée restent abordables, pour que chaque famille puisse venir.',null,null],
- ['comm','hostie','Communievoorbereiding','Préparation à la communion','Materiaal, kaarsen, vieruurtjes en de viering van de eerste communie op 16 mei 2027.','Matériel, cierges, goûters et la célébration de la première communion le 16 mai 2027.',null,null],
- ['gift','kerk','Onze parochie','Notre paroisse','Een vrije gift voor het leven van onze parochie: de vieringen, de kerk en onze werking.','Un don libre pour la vie de notre paroisse : les célébrations, l’église et nos activités.',null,null]];
+ ['ipad','tablet','iPads voor de jongeren','Des iPads pour les jeunes','Voor de catechese en de communievoorbereiding, zodat elk kind kan meedoen.','Pour la catéchèse et la préparation à la communion, afin que chaque enfant puisse participer.',null,null],
+ ['banneux','bus','Uitstap naar Banneux','Excursion à Banneux','Bedevaart naar het Mariaheiligdom, betaalbaar voor elk gezin.','Pèlerinage au sanctuaire marial, abordable pour chaque famille.',null,null],
+ ['comm','hostie','Eerste communie','Première communion','Materiaal, kaarsen en de viering op 16 mei 2027.','Matériel, cierges et la célébration du 16 mai 2027.',null,null],
+ ['gift','kerk','Onze parochie','Notre paroisse','Een vrije gift voor de vieringen en de kerk.','Un don libre pour les célébrations et l’église.',null,null]];
 function viewDon(){setTab('donaties');let pu='gift',am='25',an='0';
-  app.innerHTML=`<div class="dhead"><img src="logo.webp" alt="" width="90" height="90"><div><span class="dtag">${tr('Steun ons','Soutenez-nous')}</span><h2>${tr('Steun onze parochie','Soutenez notre paroisse')}</h2><p>${tr('Onze gemeenschap leeft van de gulheid van haar gelovigen. Kies hieronder een project dat u wilt steunen, of geef een vrije gift. Hartelijk dank!','Notre communauté vit de la générosité de ses fidèles. Choisissez ci-dessous un projet à soutenir, ou faites un don libre. Un grand merci !')}</p><p class="dsig">Abuna David</p></div></div>
+  app.innerHTML=`<div class="dhead"><img src="logo.webp" alt="" width="90" height="90"><div><span class="dtag">${tr('Steun ons','Soutenez-nous')}</span><h2>${tr('Steun onze parochie','Soutenez notre paroisse')}</h2><p>${tr('Kies een project of geef een vrije gift. Hartelijk dank!','Choisissez un projet ou faites un don libre. Un grand merci !')}</p><p class="dsig">Abuna David</p></div></div>
   <h3 class="h3s">${tr('Onze projecten','Nos projets')}</h3><div class="dproj">${DPROJ.map(p=>{const pct=p[6]&&p[7]!=null?Math.min(100,Math.round(p[7]/p[6]*100)):null;return `<div class="pcard dpc">${ICON[p[1]]||''}<h3>${tr(p[2],p[3])}</h3><p>${tr(p[4],p[5])}</p>${pct!=null?`<div class="dbar" role="img" aria-label="${pct}%"><span style="width:${pct}%"></span></div><p class="psm">€ ${p[7]} ${tr('van','sur')} € ${p[6]}</p>`:''}<button class="btn dgo" data-p="${p[0]}">${p[0]==='gift'?tr('Geef een vrije gift','Faire un don libre'):tr('Steun dit project','Soutenir ce projet')}</button></div>`}).join('')}</div>
   <div class="dgrid"><div class="box"><h3>${tr('1. Waarvoor?','1. Pour quoi ?')}</h3><div class="dopt" id="dpu">${Object.entries(DPURP).map(([k,v])=>`<button data-p="${k}">${tr(v[0],v[1])}</button>`).join('')}</div>
    <h3 style="margin-top:18px">${tr('2. Welk bedrag?','2. Quel montant ?')}</h3><div class="dopt" id="dam">${['10','25','50'].map(a=>`<button data-a="${a}">€ ${a}</button>`).join('')}<button data-a="x">${tr('Zelf kiezen','Au choix')}</button></div>
