@@ -638,6 +638,26 @@ body.noscroll{overflow:hidden}
 .popt.right{background:#e7f6ec!important;border-color:#2f7d4f!important;color:#1f5e3a!important;font-weight:700}
 .popt.wrong{background:#fdeceb!important;border-color:#c0392b!important;opacity:.7}
 .pmsg{margin:6px 0 0;font-weight:700;min-height:1.2em}
+.pstop>.pgame{margin-left:16px;margin-right:16px}
+.pstarbar{font-size:.8em;letter-spacing:1px;white-space:nowrap}
+.pqq{margin:8px 0 4px}.pqt{margin:6px 0 4px;font-weight:600}
+.pgame{margin-top:14px;margin-bottom:12px;padding:12px;border-radius:14px;background:#fbf6ea;border:1px solid #ecdcb4}.pgame>p{margin:4px 0 10px;line-height:1.5}
+.pgmsg{min-height:1.2em;margin:8px 0 0;font-weight:600;color:#7b1420}
+.pgb{font:inherit;border:2px solid #d9c79a;background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;color:#3a2a10;touch-action:manipulation}
+.pgb.right,.pcard2.right{border-color:#2f7d4f;background:#e6f4ea;color:#1d5c37}.pgb.wrong{border-color:#c0392b;background:#fdecea;animation:pshake .4s}
+.pgb.sel{border-color:#7b1420;background:#f8e9eb}.pgb:disabled{cursor:default}
+@keyframes pshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pword{display:flex;gap:6px;justify-content:center;margin-bottom:12px}.pword span{width:34px;height:42px;border-bottom:3px solid #b07a12;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#ccc}.pword span.on{color:#7b1420}
+.pletters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.pletters .pgb{width:48px;height:48px;font-size:22px;font-weight:700;padding:0}.pletters .pgb:disabled{opacity:.25}
+.porder{display:flex;flex-direction:column;gap:8px}.pob{text-align:left;display:flex;align-items:center;gap:10px}.pon{flex:0 0 26px;height:26px;border-radius:50%;background:#f1e6cc;display:flex;align-items:center;justify-content:center;font-weight:700}.pob.right .pon{background:#2f7d4f;color:#fff}
+.pmatch{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}.pmatch>div{display:flex;flex-direction:column;gap:8px}.pmatch .pgb{min-height:52px;font-size:15px}
+.pcount{text-align:center;font-size:18px;margin-bottom:8px}
+.pcatch{position:relative;height:220px;border-radius:14px;background:linear-gradient(#bfe3f5,#6fb3d9);overflow:hidden}
+.pfish{position:absolute;font-size:38px;background:none;border:0;padding:6px;cursor:pointer;transition:left .9s ease,top .9s ease;touch-action:manipulation}
+.pnet{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px}
+.pmem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pcard2{aspect-ratio:1;border-radius:12px;border:2px solid #d9c79a;background:#7b1420;cursor:pointer;font-size:30px;padding:0;touch-action:manipulation}
+.pcard2 span{visibility:hidden}.pcard2.up{background:#fff}.pcard2.up span{visibility:visible}
 .ptask{margin-bottom:16px}.ptask p{margin:4px 0 8px;line-height:1.5}
 .ptk[aria-pressed="true"]{background:#2f7d4f!important}
 .pgm{display:inline-flex!important;align-items:center;gap:6px;text-decoration:none;padding:10px 16px!important;line-height:1.25;white-space:normal}
@@ -1449,36 +1469,54 @@ const PSTOPS=[
   vn:'Sint-Rombout kwam lang geleden uit Ierland naar Mechelen. Hij vertelde de mensen hier over Jezus. Daarom draagt deze grote kerk zijn naam, en de toren is 97 meter hoog!',
   vf:'Saint Rombaut est venu d’Irlande il y a très longtemps. Il a parlé de Jésus aux gens d’ici. C’est pourquoi cette grande église porte son nom, et la tour mesure 97 mètres !',
   q:['Wie was Sint-Rombout?','Qui était saint Rombaut ?',[['Iemand die de mensen over Jezus vertelde','Quelqu’un qui parlait de Jésus aux gens'],['Een koning van Mechelen','Un roi de Malines'],['Een visser op de Dijle','Un pêcheur sur la Dyle']],0],
+  qs:[['Hoe hoog is de toren ongeveer?','Quelle est la hauteur de la tour ?',[['27 meter','27 mètres'],['97 meter','97 mètres'],['297 meter','297 mètres']],1],
+   ['Wat hangt er hoog in de toren?','Qu’y a-t-il tout en haut de la tour ?',[['Heel veel klokken: een beiaard','Beaucoup de cloches : un carillon'],['Een groot zwembad','Une grande piscine'],['Een vuurtoren','Un phare']],0]],
+  g:{k:'word',nl:'Tik de letters in de juiste volgorde en maak de naam van de heilige van deze kerk.',fr:'Touche les lettres dans le bon ordre pour écrire le nom du saint de cette église.',w:['ROMBOUT','ROMBAUT']},
   on:'Schat hoe hoog de toren is. Vertel daarna één zin over Jezus aan je buur: zo word jij ook een beetje zoals Rombout.',
   of:'Devine la hauteur de la tour. Puis dis une phrase sur Jésus à ton voisin : tu deviens un peu comme Rombaut.'},
  {n:'Sint-Janskerk',fr:'Église Saint-Jean',t:'14:35',ll:[51.03049,4.48095],img:'koningen',
   vn:'Boven het altaar hangt een groot schilderij van Rubens: de drie wijzen uit het Oosten volgen de ster en komen bij het kindje Jezus (Matteüs 2).',
   vf:'Au-dessus de l’autel se trouve un grand tableau de Rubens : les trois mages d’Orient suivent l’étoile jusqu’à l’enfant Jésus (Matthieu 2).',
   q:['Welke geschenken brachten de wijzen mee?','Quels cadeaux les mages ont-ils apportés ?',[['Brood, vis en wijn','Du pain, du poisson et du vin'],['Goud, wierook en mirre','De l’or, de l’encens et de la myrrhe'],['Schapen en geiten','Des moutons et des chèvres']],1],
+  qs:[['Wie schilderde het grote schilderij boven het altaar?','Qui a peint le grand tableau au-dessus de l’autel ?',[['Rubens','Rubens'],['Picasso','Picasso'],['Een kind uit Mechelen','Un enfant de Malines']],0],
+   ['Wat wees de wijzen de weg?','Qu’est-ce qui montrait le chemin aux mages ?',[['Een kaart','Une carte'],['Een ster','Une étoile'],['Een engel met een lantaarn','Un ange avec une lanterne']],1]],
+  g:{k:'order',nl:'Zet het verhaal van de wijzen in de juiste volgorde. Tik eerst op wat eerst gebeurde.',fr:'Remets l’histoire des mages dans l’ordre. Touche d’abord ce qui s’est passé en premier.',it:[['Ze zien een nieuwe ster','Ils voient une nouvelle étoile'],['Ze gaan op reis','Ils partent en voyage'],['Ze vragen de weg aan koning Herodes','Ils demandent le chemin au roi Hérode'],['De ster blijft staan boven Jezus','L’étoile s’arrête au-dessus de Jésus'],['Ze geven goud, wierook en mirre','Ils offrent l’or, l’encens et la myrrhe']]},
   on:'Zoek op het schilderij: het kindje Jezus, Maria, de drie koningen en hun geschenken. Wie vindt ze als eerste?',
   of:'Cherche sur le tableau : l’enfant Jésus, Marie, les trois rois et leurs cadeaux. Qui les trouve en premier ?'},
  {n:'Groot Begijnhof',fr:'Grand Béguinage',t:'15:05',ll:[51.03192,4.47452],img:'begijnhof',
   vn:'Hier woonden vroeger begijnen: vrouwen die hun leven aan God gaven en elke dag samen baden. Het is hier nog altijd heel stil.',
   vf:'Ici vivaient autrefois les béguines : des femmes qui donnaient leur vie à Dieu et priaient ensemble chaque jour. Il y fait encore très calme.',
   q:['Welk gebed leerde Jezus zelf aan zijn leerlingen?','Quelle prière Jésus a-t-il apprise à ses disciples ?',[['Het Onze Vader','Le Notre Père'],['Het Wees gegroet','Le Je vous salue Marie'],['Het Kruisteken','Le signe de croix']],0],
+  qs:[['Hoe noemde men de vrouwen die hier woonden?','Comment appelait-on les femmes qui vivaient ici ?',[['Prinsessen','Princesses'],['Begijnen','Béguines'],['Ridders','Chevaliers']],1],
+   ['Wat doe je hier best?','Que fais-tu de préférence ici ?',[['Heel luid roepen','Crier très fort'],['Voetballen tegen de muren','Jouer au foot contre les murs'],['Stil zijn en rustig wandelen','Être calme et marcher doucement']],2]],
+  g:{k:'order',nl:'Zet de zinnen van het Onze Vader in de juiste volgorde.',fr:'Remets les phrases du Notre Père dans l’ordre.',it:[['Onze Vader, die in de hemel zijt,','Notre Père, qui es aux cieux,'],['uw naam worde geheiligd,','que ton nom soit sanctifié,'],['uw rijk kome,','que ton règne vienne,'],['uw wil geschiede, op aarde zoals in de hemel.','que ta volonté soit faite sur la terre comme au ciel.'],['Geef ons heden ons dagelijks brood','Donne-nous aujourd’hui notre pain de ce jour'],['en vergeef ons onze schulden','pardonne-nous nos offenses']]},
   on:'Stilte-uitdaging: wandel twee minuten zonder één woord. Bid daarna samen in een kring het Onze Vader.',
   of:'Défi du silence : marche deux minutes sans dire un mot. Puis priez ensemble le Notre Père en cercle.'},
  {n:'Haverwerf aan de Dijle',fr:'Haverwerf, au bord de la Dyle',t:'15:35',ll:[51.02656,4.47559],img:'water',
   vn:'In de Bijbel speelt water vaak een grote rol: de ark van Noach, Mozes in de zee, Jona in de vis, Jezus die op het water loopt en zijn doop in de Jordaan.',
   vf:'Dans la Bible, l’eau joue souvent un grand rôle : l’arche de Noé, Moïse dans la mer, Jonas dans le poisson, Jésus qui marche sur l’eau et son baptême dans le Jourdain.',
   q:['Wie zat drie dagen in een grote vis?','Qui est resté trois jours dans un grand poisson ?',[['Noach','Noé'],['Mozes','Moïse'],['Jona','Jonas']],2],
+  qs:[['Hoe heet de rivier die door Mechelen stroomt?','Comment s’appelle la rivière qui traverse Malines ?',[['De Schelde','L’Escaut'],['De Dijle','La Dyle'],['De Jordaan','Le Jourdain']],1],
+   ['In welke rivier werd Jezus gedoopt?','Dans quelle rivière Jésus a-t-il été baptisé ?',[['De Jordaan','Le Jourdain'],['De Nijl','Le Nil'],['De Dijle','La Dyle']],0]],
+  g:{k:'match',nl:'Tik op een naam en daarna op het waterverhaal dat erbij hoort.',fr:'Touche un nom, puis l’histoire d’eau qui va avec.',it:[['Noach','Noé','bouwt een ark','construit une arche'],['Mozes','Moïse','de zee gaat open','la mer s’ouvre'],['Jona','Jonas','zit in een grote vis','est dans un grand poisson'],['Petrus','Pierre','loopt op het water','marche sur l’eau'],['Jezus','Jésus','wordt gedoopt in de Jordaan','est baptisé dans le Jourdain']]},
   on:'Petrus-uitdaging: loop met je ogen dicht over het lint. Een vriend helpt je met zijn stem, zoals Jezus zijn hand uitstak naar Petrus.',
   of:'Défi de Pierre : marche les yeux fermés sur le ruban. Un ami te guide avec sa voix, comme Jésus a tendu la main à Pierre.'},
  {n:'Onze-Lieve-Vrouw-over-de-Dijlekerk',fr:'Église Notre-Dame-au-delà-de-la-Dyle',t:'15:55',ll:[51.02330,4.47900],img:'visvangst',
   vn:'Rubens schilderde hier de wonderbare visvangst (Lucas 5). De vissers vingen de hele nacht niets. Toen Jezus zei: "Gooi je net nog eens uit", zat het net plots vol vissen!',
   vf:'Rubens a peint ici la pêche miraculeuse (Luc 5). Les pêcheurs n’avaient rien pris de toute la nuit. Quand Jésus a dit : « Jette encore ton filet », il s’est rempli de poissons !',
   q:['Wat zei Jezus tegen Petrus na de visvangst?','Qu’a dit Jésus à Pierre après la pêche ?',[['Verkoop nu al die vissen','Vends maintenant tous ces poissons'],['Voortaan zul je mensen vangen','Désormais, tu seras pêcheur d’hommes'],['Ga terug naar huis','Rentre à la maison']],1],
+  qs:[['Welk werk deden Petrus en zijn vrienden?','Quel était le métier de Pierre et de ses amis ?',[['Bakkers','Boulangers'],['Vissers','Pêcheurs'],['Soldaten','Soldats']],1],
+   ['Hoeveel vissen vingen ze de hele nacht, vóór Jezus kwam?','Combien de poissons avaient-ils pris pendant la nuit, avant Jésus ?',[['Niets','Rien'],['Honderd','Cent'],['Eén walvis','Une baleine']],0]],
+  g:{k:'catch',nl:'Vang 12 vissen voor het net van Petrus. Tik snel op de vissen!',fr:'Attrape 12 poissons pour le filet de Pierre. Touche vite les poissons !',n:12},
   on:'Tel hoeveel mannen aan het net trekken. Schrijf daarna op je papieren visje de naam van iemand die je graag bij Jezus brengt.',
   of:'Compte combien d’hommes tirent le filet. Puis écris sur ton poisson en papier le nom de quelqu’un que tu veux amener à Jésus.'},
  {n:'Basiliek van Hanswijk',fr:'Basilique de Hanswijk',t:'16:30',ll:[51.02241,4.48541],img:'maria',
   vn:'Deze mooie kerk is toegewijd aan Maria, de moeder van Jezus. Een engel kwam haar vertellen dat ze de moeder van Gods Zoon zou worden.',
   vf:'Cette belle église est dédiée à Marie, la mère de Jésus. Un ange est venu lui annoncer qu’elle serait la mère du Fils de Dieu.',
   q:['Wat zei de engel tegen Maria?','Qu’a dit l’ange à Marie ?',[['Bouw een grote ark','Construis une grande arche'],['Volg de ster','Suis l’étoile'],['Wees gegroet, vol van genade','Je vous salue, pleine de grâce']],2],
+  qs:[['Hoe heette de engel die bij Maria kwam?','Comment s’appelait l’ange venu chez Marie ?',[['Michaël','Michel'],['Rafaël','Raphaël'],['Gabriël','Gabriel']],2],
+   ['Wat zie je bovenop deze kerk?','Que vois-tu au-dessus de cette église ?',[['Een grote ronde koepel','Une grande coupole ronde'],['Een windmolen','Un moulin à vent'],['Een klokkentoren van 97 meter','Une tour de 97 mètres']],0]],
+  g:{k:'mem',nl:'Draai twee kaartjes om en zoek de paren.',fr:'Retourne deux cartes et trouve les paires.',it:['👼','⭐','🌹','🕯️','👑','💙']},
   on:'Bid samen het Wees gegroet. Steek een kaarsje aan voor de mensen op jullie visjes en zing samen Lākhu Māra.',
   of:'Priez ensemble le Je vous salue Marie. Allume une bougie pour les personnes sur vos poissons et chantez ensemble Lākhu Māra.'}];
 const PRIVER=[[51.0198,4.4818],[51.0222,4.4791],[51.0236,4.4776],[51.0252,4.4764],[51.0266,4.4752],[51.0282,4.4741],[51.0298,4.4727],[51.0318,4.4702]];
@@ -1488,21 +1526,61 @@ function parcMap(st){const all=PSTOPS.map(p=>p.ll).concat(PRIVER);const la=all.m
   const [a0,a1,o0,o1]=[Math.min(...la)-.0012,Math.max(...la)+.0012,Math.min(...lo)-.0015,Math.max(...lo)+.0015];const W=340,H=300;
   const P=([a,o])=>[((o-o0)/(o1-o0)*W).toFixed(1),((a1-a)/(a1-a0)*H).toFixed(1)];
   const pts=PSTOPS.map(p=>P(p.ll));const route=pts.concat([pts[0]]).map(p=>p.join(',')).join(' ');
-  return `<svg class="pmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr('Kaart van het parcours','Carte du parcours')}"><rect width="${W}" height="${H}" rx="16" fill="#eef5e8"/><polyline points="${PRIVER.map(p=>P(p).join(',')).join(' ')}" fill="none" stroke="#8cc3e6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><text x="${P(PRIVER[2])[0]-8}" y="${+P(PRIVER[2])[1]+4}" font-size="11" fill="#2f6fa3" text-anchor="end" font-family="sans-serif">Dijle</text><polyline points="${route}" fill="none" stroke="#7b1420" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>${pts.map((p,i)=>`<a href="#parcours-${i+1}"><circle cx="${p[0]}" cy="${p[1]}" r="15" fill="${st[i]&&st[i].q&&st[i].t?'#2f7d4f':'#7b1420'}" stroke="#fff" stroke-width="3"/><text x="${p[0]}" y="${+p[1]+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="sans-serif">${st[i]&&st[i].q&&st[i].t?'✓':i+1}</text></a>`).join('')}</svg>`}
-function viewParcours(focus){setTab('parcours');const st=parcLoad();
-  const stars=PSTOPS.reduce((a,_,i)=>a+(st[i]&&st[i].q?1:0)+(st[i]&&st[i].t?1:0),0),done=PSTOPS.every((_,i)=>st[i]&&st[i].q&&st[i].t);
+  return `<svg class="pmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr('Kaart van het parcours','Carte du parcours')}"><rect width="${W}" height="${H}" rx="16" fill="#eef5e8"/><polyline points="${PRIVER.map(p=>P(p).join(',')).join(' ')}" fill="none" stroke="#8cc3e6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><text x="${P(PRIVER[2])[0]-8}" y="${+P(PRIVER[2])[1]+4}" font-size="11" fill="#2f6fa3" text-anchor="end" font-family="sans-serif">Dijle</text><polyline points="${route}" fill="none" stroke="#7b1420" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>${pts.map((p,i)=>`<a href="#parcours-${i+1}"><circle cx="${p[0]}" cy="${p[1]}" r="15" fill="${pStars(st[i])===3?'#2f7d4f':'#7b1420'}" stroke="#fff" stroke-width="3"/><text x="${p[0]}" y="${+p[1]+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="sans-serif">${pStars(st[i])===3?'✓':i+1}</text></a>`).join('')}</svg>`}
+let PCT=null;
+function pShuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pShufN(a){if(a.length<2)return a.slice();let b;do{b=pShuf(a)}while(b.every((x,i)=>x===a[i]));return b}
+function pQs(p){return [p.q].concat(p.qs||[])}
+function pStars(s){s=s||{};return (s.q?1:0)+(s.g?1:0)+(s.t?1:0)}
+function pScore(){const st=parcLoad(),tot=PSTOPS.reduce((a,_,i)=>a+pStars(st[i]),0),done=tot===PSTOPS.length*3;const e=$('#pscore');if(e)e.innerHTML=`⭐ ${tot} / ${PSTOPS.length*3} ${tr('sterren','étoiles')}${done?` · 🏅 ${tr('Parcours voltooid!','Parcours terminé !')}`:''}`;
+  PSTOPS.forEach((_,i)=>{const c=document.getElementById('parcours-'+(i+1));if(c){const ok=pStars(st[i])===3;c.classList.toggle('ok',ok);const b=c.querySelector('.pstarbar');if(b)b.textContent='⭐'.repeat(pStars(st[i]))+'☆'.repeat(3-pStars(st[i]))}});
+  const d=$('#pdone');if(d)d.hidden=!done;return done}
+function pSet(i,key){const o=parcLoad();o[i]=Object.assign(o[i]||{},{[key]:1});parcSave(o);pScore()}
+function pGameWon(i,box){pSet(i,'g');box.querySelector('.pgmsg').innerHTML='⭐ '+tr('Goed gedaan! Je verdient een ster.','Bien joué ! Tu gagnes une étoile.')+` <button class="ghost pgagain">${tr('Nog eens spelen','Rejouer')}</button>`;box.querySelector('.pgagain').onclick=()=>pGame(i,box)}
+function pGame(i,box){const g=PSTOPS[i].g,area=box.querySelector('.pgarea'),msg=box.querySelector('.pgmsg');msg.textContent='';if(PCT&&PCT.i===i){clearInterval(PCT.t);PCT=null}
+  const flash=b=>{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450)};
+  if(g.k==='word'){const w=tr(g.w[0],g.w[1]);let pos=0;const L=pShufN(w.split('').map((c,j)=>({c,j})));
+    area.innerHTML=`<div class="pword">${w.split('').map(()=>'<span>_</span>').join('')}</div><div class="pletters">${L.map((x,k)=>`<button class="pgb" data-c="${x.c}">${x.c}</button>`).join('')}</div>`;
+    const slots=area.querySelectorAll('.pword span');area.querySelectorAll('.pgb').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(b.dataset.c===w[pos]){slots[pos].textContent=w[pos];slots[pos].classList.add('on');b.disabled=true;pos++;if(pos===w.length)pGameWon(i,box)}else{flash(b);msg.textContent=tr('Niet die letter, probeer een andere.','Pas cette lettre, essaie une autre.')}})}
+  else if(g.k==='order'){let pos=0;const it=g.it.map((x,j)=>({t:tr(x[0],x[1]),j}));const sh=pShufN(it.map(x=>x.j)).map(j=>it[j]);
+    area.innerHTML=`<div class="porder">${sh.map(x=>`<button class="pgb pob" data-j="${x.j}"><span class="pon"></span>${x.t}</button>`).join('')}</div>`;
+    area.querySelectorAll('.pob').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(+b.dataset.j===pos){pos++;b.disabled=true;b.classList.add('right');b.querySelector('.pon').textContent=pos;msg.textContent='';if(pos===it.length)pGameWon(i,box)}else{flash(b);msg.textContent=tr('Dat komt nog niet. Wat gebeurt er eerst?','Pas encore. Que se passe-t-il d’abord ?')}})}
+  else if(g.k==='match'){let sel=null,n=0;const R=pShufN(g.it.map((_,j)=>j));
+    area.innerHTML=`<div class="pmatch"><div>${g.it.map((x,j)=>`<button class="pgb pml" data-j="${j}">${tr(x[0],x[1])}</button>`).join('')}</div><div>${R.map(j=>`<button class="pgb pmr" data-j="${j}">${tr(g.it[j][2],g.it[j][3])}</button>`).join('')}</div></div>`;
+    area.querySelectorAll('.pml').forEach(b=>b.onclick=()=>{if(b.disabled)return;area.querySelectorAll('.pml').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b});
+    area.querySelectorAll('.pmr').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(!sel){msg.textContent=tr('Tik eerst op een naam links.','Touche d’abord un nom à gauche.');return}
+      if(b.dataset.j===sel.dataset.j){[b,sel].forEach(x=>{x.disabled=true;x.classList.remove('sel');x.classList.add('right')});sel=null;n++;msg.textContent='✓';if(n===g.it.length)pGameWon(i,box)}else{flash(b);msg.textContent=tr('Dat hoort niet samen. Probeer opnieuw.','Ça ne va pas ensemble. Réessaie.')}})}
+  else if(g.k==='catch'){let n=0;area.innerHTML=`<div class="pcount">🐟 <b>0</b> / ${g.n}</div><div class="pcatch"><button class="pfish" aria-label="${tr('vis','poisson')}">🐟</button><button class="pfish" aria-label="${tr('vis','poisson')}">🐠</button></div>`;
+    const sea=area.querySelector('.pcatch'),cnt=area.querySelector('.pcount b');const move=f=>{f.style.left=(5+Math.random()*75)+'%';f.style.top=(5+Math.random()*70)+'%';f.style.transform=Math.random()<.5?'scaleX(-1)':''};
+    const fish=area.querySelectorAll('.pfish');fish.forEach(move);
+    fish.forEach(f=>f.onclick=()=>{if(n>=g.n)return;n++;cnt.textContent=n;move(f);if(n===g.n){clearInterval(PCT&&PCT.t);PCT=null;sea.innerHTML='<div class="pnet">🥅🐟🐠🐟🐠🐟</div>';pGameWon(i,box)}});
+    PCT={i,t:setInterval(()=>{if(!document.body.contains(sea)){clearInterval(PCT.t);PCT=null;return}fish.forEach(move)},1300)}}
+  else if(g.k==='mem'){const cards=pShuf(g.it.concat(g.it));let open=[],n=0,busy=false;
+    area.innerHTML=`<div class="pmem">${cards.map(c=>`<button class="pcard2" data-c="${c}"><span>${c}</span></button>`).join('')}</div>`;
+    area.querySelectorAll('.pcard2').forEach(b=>b.onclick=()=>{if(busy||b.classList.contains('up'))return;b.classList.add('up');open.push(b);
+      if(open.length===2){const [x,y]=open;open=[];if(x.dataset.c===y.dataset.c){x.classList.add('right');y.classList.add('right');n++;if(n===g.it.length)pGameWon(i,box)}else{busy=true;setTimeout(()=>{x.classList.remove('up');y.classList.remove('up');busy=false},800)}}})}}
+function viewParcours(focus){window.__parc={PSTOPS,pQs,tr};setTab('parcours');const st=parcLoad();if(PCT){clearInterval(PCT.t);PCT=null}
   const gm='https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+PSTOPS[0].ll.join(',')+'&destination='+PSTOPS[5].ll.join(',')+'&waypoints='+PSTOPS.slice(1,5).map(p=>p.ll.join(',')).join('%7C');
-  app.innerHTML=`<h2 class="h2">${tr('Op stap in Mechelen','En balade à Malines')}</h2><p class="sub">${tr('Een tocht langs zes plekken waar het geloof te zien is. Bij elke halte lees je een verhaal, beantwoord je een vraag en doe je een opdracht. Per halte verdien je 2 sterren!','Une balade à six endroits où l’on voit la foi. À chaque étape, tu lis une histoire, tu réponds à une question et tu fais une mission. Tu gagnes 2 étoiles par étape !')}</p>
-  <div class="pscore">⭐ ${stars} / ${PSTOPS.length*2} ${tr('sterren','étoiles')}${done?` · 🏅 ${tr('Parcours voltooid!','Parcours terminé !')}`:''}</div>
-  ${done?`<div class="pdone">🎉 <b>${tr('Proficiat!','Bravo !')}</b> ${tr('Je hebt het hele parcours gedaan. Jezus zegt: "Kom, volg Mij!" Jij bent een echte pelgrim.','Tu as fait tout le parcours. Jésus dit : « Viens, suis-moi ! » Tu es un vrai pèlerin.')}</div>`:''}
+  const GN={word:['Letterpuzzel','Puzzle de lettres'],order:['Puzzel in de juiste volgorde','Puzzle dans l’ordre'],match:['Koppelspel','Jeu d’association'],catch:['Visvangst-spel','Jeu de pêche'],mem:['Geheugenspel','Jeu de mémoire']};
+  app.innerHTML=`<h2 class="h2">${tr('Op stap in Mechelen','En balade à Malines')}</h2><p class="sub">${tr('Een tocht langs zes plekken waar het geloof te zien is. Bij elke halte: een verhaal, een quiz over de plek, een spelletje en een opdracht. Per halte verdien je 3 sterren!','Une balade à six endroits où l’on voit la foi. À chaque étape : une histoire, un quiz sur le lieu, un jeu et une mission. Tu gagnes 3 étoiles par étape !')}</p>
+  <div class="pscore" id="pscore"></div>
+  <div class="pdone" id="pdone" hidden>🎉 <b>${tr('Proficiat!','Bravo !')}</b> ${tr('Je hebt het hele parcours gedaan. Jezus zegt: "Kom, volg Mij!" Jij bent een echte pelgrim.','Tu as fait tout le parcours. Jésus dit : « Viens, suis-moi ! » Tu es un vrai pèlerin.')}</div>
   <div class="pcard pmapc">${parcMap(st)}<p class="psm">${tr('Ongeveer 3,5 km, van 14:00 tot 17:00. Tik op een nummer om naar die halte te gaan.','Environ 3,5 km, de 14h00 à 17h00. Touche un numéro pour aller à cette étape.')}</p><a class="btn pgm" href="${gm}" target="_blank" rel="noopener">🧭 ${tr('Open de route in Google Maps','Ouvrir l’itinéraire dans Google Maps')}</a></div>
-  <div class="pstops">${PSTOPS.map((p,i)=>{const s=st[i]||{};return `<section class="pcard pstop${s.q&&s.t?' ok':''}" id="parcours-${i+1}"><div class="pimg">${PSVG[p.img]}<span class="pnum">${i+1}</span><span class="ptime">${p.t}</span></div>
-    <h3>${tr(p.n,p.fr)}</h3><p>${tr(p.vn,p.vf)}</p>
-    <div class="pq"><b>❓ ${tr(p.q[0],p.q[1])}</b><div class="popts">${p.q[2].map((o,j)=>`<button class="ghost popt${s.q&&j===p.q[3]?' right':''}" data-i="${i}" data-j="${j}">${tr(o[0],o[1])}</button>`).join('')}</div><p class="pmsg" id="pm-${i}" aria-live="polite">${s.q?'⭐ '+tr('Juist!','Bravo !'):''}</p></div>
-    <div class="ptask"><b>🎯 ${tr('Opdracht','Mission')}</b><p>${tr(p.on,p.of)}</p><button class="btn ptk" data-i="${i}" aria-pressed="${!!s.t}">${s.t?'⭐ '+tr('Gedaan!','Fait !'):tr('Opdracht gedaan','Mission faite')}</button></div></section>`}).join('')}</div>
+  <div class="pstops">${PSTOPS.map((p,i)=>{const s=st[i]||{};const Q=pQs(p);return `<section class="pcard pstop" id="parcours-${i+1}"><div class="pimg">${PSVG[p.img]}<span class="pnum">${i+1}</span><span class="ptime">${p.t}</span></div>
+    <h3>${tr(p.n,p.fr)} <span class="pstarbar"></span></h3><p>${tr(p.vn,p.vf)}</p>
+    <div class="pq"><b>❓ ${tr('Quiz over deze plek','Quiz sur ce lieu')}</b> <span class="psm">(${Q.length} ${tr('vragen','questions')})</span>
+    ${Q.map((q,k)=>`<div class="pqq" data-i="${i}" data-k="${k}"><p class="pqt">${k+1}. ${tr(q[0],q[1])}</p><div class="popts">${q[2].map((o,j)=>`<button class="ghost popt${s.q?(j===q[3]?' right':''):''}" data-j="${j}"${s.q?' disabled':''}>${tr(o[0],o[1])}</button>`).join('')}</div></div>`).join('')}
+    <p class="pmsg" id="pm-${i}" aria-live="polite">${s.q?'⭐ '+tr('Alles juist!','Tout juste !'):''}</p></div>
+    <div class="pgame" data-i="${i}"><b>🎮 ${tr(GN[p.g.k][0],GN[p.g.k][1])}</b><p>${tr(p.g.nl,p.g.fr)}</p><div class="pgarea"></div><p class="pgmsg" aria-live="polite"></p></div>
+    <div class="ptask"><b>🎯 ${tr('Opdracht ter plaatse','Mission sur place')}</b><p>${tr(p.on,p.of)}</p><button class="btn ptk" data-i="${i}" aria-pressed="${!!s.t}">${s.t?'⭐ '+tr('Gedaan!','Fait !'):tr('Opdracht gedaan','Mission faite')}</button></div></section>`}).join('')}</div>
   <p class="psm" style="text-align:center;margin-top:12px"><button class="ghost" id="preset">${tr('Opnieuw beginnen','Recommencer')}</button></p>`;
-  app.querySelectorAll('.popt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=+b.dataset.j,o=parcLoad();if(j===PSTOPS[i].q[3]){o[i]=Object.assign(o[i]||{},{q:1});parcSave(o);viewParcours(i+1)}else{b.classList.add('wrong');$('#pm-'+i).textContent=tr('Bijna! Probeer nog eens.','Presque ! Essaie encore.')}});
-  app.querySelectorAll('.ptk').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,o=parcLoad();o[i]=Object.assign(o[i]||{},{t:o[i]&&o[i].t?0:1});parcSave(o);viewParcours(i+1)});
+  pScore();
+  app.querySelectorAll('.pqq').forEach(d=>{const i=+d.dataset.i,k=+d.dataset.k,q=pQs(PSTOPS[i])[k];d.querySelectorAll('.popt').forEach(b=>b.onclick=()=>{if(d.dataset.ok)return;const m=$('#pm-'+i);
+    if(+b.dataset.j===q[3]){b.classList.add('right');d.dataset.ok=1;d.querySelectorAll('.popt').forEach(x=>x.disabled=true);
+      const all=[...app.querySelectorAll(`.pqq[data-i="${i}"]`)];if(all.every(x=>x.dataset.ok)){pSet(i,'q');m.textContent='⭐ '+tr('Alles juist! Je verdient een ster.','Tout juste ! Tu gagnes une étoile.')}else m.textContent='✓ '+tr('Juist! Ga verder met de volgende vraag.','Juste ! Passe à la question suivante.')}
+    else{b.classList.add('wrong');m.textContent=tr('Bijna! Probeer nog eens.','Presque ! Essaie encore.')}})});
+  app.querySelectorAll('.pgame').forEach(box=>{const i=+box.dataset.i;pGame(i,box);if((st[i]||{}).g)box.querySelector('.pgmsg').textContent='⭐ '+tr('Al gelukt! Je mag nog eens spelen.','Déjà réussi ! Tu peux rejouer.')});
+  app.querySelectorAll('.ptk').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,o=parcLoad();const v=o[i]&&o[i].t?0:1;o[i]=Object.assign(o[i]||{},{t:v});parcSave(o);b.setAttribute('aria-pressed',!!v);b.textContent=v?'⭐ '+tr('Gedaan!','Fait !'):tr('Opdracht gedaan','Mission faite');pScore()});
   $('#preset').onclick=()=>{parcSave({});viewParcours()};
   if(focus){const el=document.getElementById('parcours-'+focus);if(el)el.scrollIntoView({block:'start'})}}
 const HUBS={
