@@ -43,6 +43,18 @@ body.nocom .gc.sel{outline-color:var(--gold)}
 body.nocom .kleg .lsun::before{background:#7b1420}
 body.nocom .gsun a{color:var(--ink)}
 body.ishome .tiles{grid-template-columns:repeat(3,1fr);max-width:900px}@media(max-width:700px){body.nocom .tiles,body.ishome .tiles{grid-template-columns:1fr!important;gap:10px}body.nocom .tile{flex-direction:row;justify-content:flex-start;text-align:left;min-height:0;padding:12px 16px;gap:14px;display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;align-items:center}body.nocom .tile svg{width:52px;height:52px;grid-row:1/3}body.nocom .tile b{font-size:19px;align-self:end}body.nocom .tile small{font-size:13px;align-self:start}body.nocom .tile b:last-child{grid-row:1/3;align-self:center}}
+
+/* compacte kaarten startpagina */
+body.ishome .zcard{padding:10px 14px!important;margin-bottom:10px!important;border-width:2px;box-shadow:0 3px 0 var(--gold);border-radius:18px;gap:8px}
+body.ishome .zcard .zl{gap:12px}
+body.ishome .zcard .ndate{width:46px!important;height:46px!important;font-size:10px}body.ishome .zcard .ndate b{font-size:19px!important}
+body.ishome .zcard h3{font-size:16px!important;margin:1px 0 3px!important;line-height:1.25}
+body.ishome .zcard small{font-size:10.5px!important}
+body.ishome .zcard .zrefs a{font-size:12px;padding:2px 8px}
+body.ishome .znt{font-size:13px;-webkit-line-clamp:1}
+body.ishome .zcard .zbtn{padding:6px 12px!important;font-size:13px!important}
+body.ishome .znews .zact{display:none}
+@media(max-width:700px){body.ishome .zcard .zact{flex-direction:row;margin:-2px 0 0 58px;gap:10px}body.ishome .zcard .zact *{font-size:12.5px}body.ishome .zcard .zrefs{display:flex;flex-wrap:wrap;gap:4px}}body.ishome .znews{cursor:pointer}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1618,7 +1630,7 @@ function viewHub(k){const h=HUBS[k];if(!h)return viewHome();setTab('hub');
   app.innerHTML=parHead(tr(h.nl,h.fr),'')+`<div class="tiles">${h.items().map(x=>tileH(x[0],x[1],'#7b1420',x[2],x[3])).join('')}</div>`}
 function latestNews(){const t=iso(today()),past=[...NEWS].filter(n=>n[0]<=t).sort((a,b)=>a[0]<b[0]?1:-1)[0];if(!past)return'';const d=pd(past[0]);
   const tx=(tr(past[3]||'',past[4]||'')||'').replace(/<[^>]+>/g,'');
-  return `<section class="zcard znews"><div class="zl"><span class="ndate"><b>${d.getDate()}</b>${monN(d.getMonth()).slice(0,3)}</span><div><small>${tr('Laatste nieuws','Dernières nouvelles')}</small><h3>${tr(past[1],past[2])}</h3>${tx?`<p class="znt">${tx}</p>`:''}</div></div><div class="zact"><a class="btn zbtn" href="#nieuws">${tr('Alle mededelingen','Toutes les annonces')} →</a></div></section>`}
+  return `<section class="zcard znews" onclick="location.hash='nieuws'" role="link" tabindex="0"><div class="zl"><span class="ndate"><b>${d.getDate()}</b>${monN(d.getMonth()).slice(0,3)}</span><div><small>${tr('Laatste nieuws','Dernières nouvelles')}</small><h3>${tr(past[1],past[2])}</h3>${tx?`<p class="znt">${tx}</p>`:''}</div></div><div class="zact"><a class="btn zbtn" href="#nieuws">${tr('Alle mededelingen','Toutes les annonces')} →</a></div></section>`}
 function viewHome(){setTab('home');
   app.innerHTML=`<div class="hhero"><h2>${tr('Welkom in onze parochie','Bienvenue dans notre paroisse')}</h2></div>
   ${sundayHTML()}${latestNews()}<div class="tiles home6">${tileH('hub-vieringen','ster','#7b1420',tr('Vieringen','Célébrations'),tr('Kalender, feesten, homilieën','Calendrier, fêtes, homélies'))}${tileH('hub-geloof','kaars','#7b1420',tr('Bidden en leren','Prier et apprendre'),tr('Gebeden, mis, liederen','Prières, messe, chants'))}${tileH('hub-sacr','water','#7b1420',tr('Sacramenten','Sacrements'),tr('Communie, doop, huwelijk, aanvragen','Communion, baptême, mariage, demandes'))}${tileH('hub-leven','hart','#7b1420',tr('Parochieleven','Vie paroissiale'),tr('Nieuws, koor, catechese','Annonces, chorale, catéchèse'))}${tileH('praktisch','kerk','#7b1420',tr('Praktisch','Infos pratiques'),tr('Mistijden, adres, contact','Horaires, adresse, contact'))}${tileH('hub-ons','duif','#7b1420',tr('Over ons','Qui sommes-nous'),tr('Onze kerk, lid worden','Notre église, devenir membre'))}${tileH('donaties','brood','#7b1420',tr('Steun ons','Soutenez-nous'),tr('Donaties voor de parochie','Dons pour la paroisse'))}</div>`}
