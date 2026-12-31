@@ -155,6 +155,32 @@ body.nocom .me>:not(.lang){display:none}
 .tile:hover{transform:translateY(-3px)}.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
 .tile svg{width:64px;height:64px;background:#fff;border-radius:50%;padding:8px}.tile b{font:600 23px/1.15 Fredoka,sans-serif}.tile small{opacity:.92;font-size:14px;line-height:1.35}
 .tiles.big .tile{min-height:240px}.tiles.big .tile svg{width:84px;height:84px}.tiles.big .tile b{font-size:28px}
+
+/* startpagina op gsm: alles op één scherm */
+
+@media(max-width:700px){
+ body.ishome .top{padding:12px 0 12px!important}
+ body.ishome .brand{gap:10px}
+ body.ishome .brand img{width:54px!important;height:54px!important}
+ body.ishome .brand h1{font-size:19px!important;line-height:1.1}
+ body.ishome .brand p{margin:2px 0 0;font-size:12.5px}
+ body.ishome .hhero{display:none}
+ body.ishome main,body.ishome #app{padding-top:10px!important}
+ body.ishome .zcard{margin-bottom:8px!important;padding:8px 12px!important}
+ body.ishome .zcard h3{font-size:15px!important}
+ body.ishome .zcard .ndate{width:42px!important;height:42px!important}
+ body.ishome .zcard .zl{gap:10px}
+ body.ishome .zcard .zact{margin:-4px 0 0 52px!important}
+ body.ishome .tiles.home6{gap:8px!important}
+ body.ishome .tiles.home6 .tile{flex-direction:row!important;justify-content:flex-start!important;text-align:left!important;padding:10px 10px!important;gap:8px!important;min-height:64px!important;border-width:2px;box-shadow:0 3px 0 var(--gold)}
+ body.ishome .tiles.home6 .tile svg,body.ishome .tiles.home6 .tile .ico{width:34px!important;height:34px!important;flex:none}
+ body.ishome .tiles.home6 .tile b{font-size:15px!important;line-height:1.15;display:block}
+ body.ishome .tiles.home6 .tile small{display:none!important}
+}
+@media(max-width:700px) and (min-height:760px){
+ body.ishome .tiles.home6 .tile{flex-wrap:wrap;align-content:center;min-height:74px!important}
+ body.ishome .tiles.home6 .tile small{display:block!important;flex-basis:100%;font-size:11px!important;line-height:1.25;margin-top:-2px;text-align:left}
+}
 </style>
 <header class="top">
   <div class="wrap">
