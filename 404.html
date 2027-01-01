@@ -178,7 +178,7 @@ body.nocom .me>:not(.lang):not(.hq){display:none}
  body.ishome .tiles.home6 .tile small{display:none!important}
 }
 @media(max-width:700px) and (min-height:760px){
- body.ishome .tiles.home6 .tile{flex-wrap:wrap;align-content:center;min-height:74px!important}
+ body.ishome .tiles.home6 .tile{flex-wrap:wrap;align-content:center;min-height:68px!important;padding-top:8px!important;padding-bottom:8px!important}
  body.ishome .tiles.home6 .tile small{display:block!important;flex-basis:100%;font-size:11px!important;line-height:1.25;margin-top:-2px;text-align:left}
 }
 
@@ -233,6 +233,20 @@ button.hqb{border:0;padding:0;cursor:pointer;font:inherit;min-height:0}
 .flang{position:relative}.flg{display:inline-flex;align-items:center;gap:6px;border:2px solid #d9c79a;background:#fff;color:#7b1420;border-radius:999px;padding:6px 14px 6px 10px;cursor:pointer;font:inherit;font-weight:700;font-size:14px}.flgi{font-size:20px;line-height:1}.flg[aria-expanded=true]{border-color:#7b1420}
 .flm{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid #e6d6b2;border-radius:16px;box-shadow:0 10px 30px rgba(60,20,20,.2);padding:6px;min-width:190px;z-index:60;display:flex;flex-direction:column}.flm[hidden]{display:none}
 .flm button{border:0!important;background:none!important;color:#3a2a10!important;text-align:left;padding:11px 14px!important;border-radius:10px!important;font:inherit;font-size:15px;cursor:pointer}.flm button:hover{background:#f8e9eb!important}.flm button[aria-checked=true]{color:#7b1420!important;font-weight:700}
+
+/* kop op gsm: knoppen in een rij bovenaan, groter logo met volle breedte voor de naam */
+@media(max-width:700px){
+ body.nocom .top{padding:8px 0 12px!important}
+ body.nocom .top .wrap{flex-direction:column-reverse;align-items:stretch;gap:0!important}
+ body.nocom .top .brand{margin-top:4px}
+ body.nocom .top .hqb{width:34px;height:34px}body.nocom .top .hqb svg{width:18px;height:18px}
+ body.nocom .top{padding-top:6px!important}
+ body.nocom .top .me{position:static!important;transform:none!important;align-self:flex-end;top:auto!important;right:auto!important}
+ body.nocom .brand,body.ishome .brand,body.nocom:not(.ishome) .brand{padding-right:0!important;gap:14px!important}
+ body.nocom .brand img{width:76px!important;height:76px!important}
+ body.nocom .brand h1{font-size:21px!important;line-height:1.15}
+ body.nocom .brand p{font-size:13px!important;margin-top:4px!important}
+}
 </style>
 <header class="top">
   <div class="wrap">
@@ -2762,7 +2776,7 @@ function viewProj(key){const p=DPROJ.find(x=>x[0]===key),d=DPDET[key];if(!p||!d)
 function paintStatic(){
   document.documentElement.lang=LANG;
   document.title=tr('Chaldeeuwse Kerk Sint-Efrem Mechelen','Église chaldéenne Saint-Éphrem Malines');
-  $('.brand h1').textContent=tr('Chaldeeuwse Kerk Sint-Efrem Mechelen','Église chaldéenne Saint-Éphrem Malines');
+  $('.brand h1').textContent=tr('Chaldeeuwse Kerk Sint-Efrem Mechelen','Église chaldéenne Saint-Éphrem Malines').replace(/(Sint|Saint|Sankt)-/,'$1\u2011');
   $('.brand p').textContent=tr('Priester: Abuna David','Prêtre : Abouna David');
   kid.placeholder=tr('Typ je naam','Tape ton prénom');
   $('#lbl-st').textContent=tr('sterren','étoiles');$('#lbl-md').textContent=tr('medailles','médailles');
