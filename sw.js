@@ -1,6 +1,6 @@
-const C='sint-efrem-v68';const F=['./','./index.html','./communie.html','./manifest-communie.webmanifest','./icons/communie-192.png','./icons/communie-touch.png','./logo.webp','./manifest.webmanifest','./icons/icon-192.png','./icons/apple-touch-icon.png'];
+const C='sint-efrem-v69';const F=['./','./index.html','./communie.html','./manifest-communie.webmanifest','./icons/communie-192.png','./icons/communie-touch.png','./logo.webp','./manifest.webmanifest','./icons/icon-192.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;
- const fresh=e.request.mode==='navigate'||/\.(html|webmanifest|json|ics)$/.test(u.pathname)||u.pathname.endsWith('/');
+ const fresh=e.request.mode==='navigate'||/\.(html|webmanifest|json|ics|txt)$/.test(u.pathname)||u.pathname.endsWith('/');
  e.respondWith(fetch(e.request,fresh?{cache:'no-cache'}:{}).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))))});
