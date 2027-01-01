@@ -221,6 +221,14 @@ button.hqb{border:0;padding:0;cursor:pointer;font:inherit;min-height:0}
 .zsug button:hover,.zsug button:focus-visible{background:#5a0f18!important;outline:2px solid #b07a12}
 .zres li a{color:#3a2a10!important;background:#fff!important}.zres small{color:#5e4a30!important}.zres b{color:#7b1420!important}
 .gact{color:#3a2a10}.favhelp{color:#3a2a10}.smp{color:#3a2a10}
+
+/* taalkeuze onderaan in plaats van in de kop */
+.top .lang{display:none!important}
+.flang{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:26px auto 0;padding:0 16px}
+.flang span{font-size:18px}
+.flang button{font:inherit;font-size:14px;font-weight:700;border:2px solid #d9c79a;background:#fff;color:#7b1420;border-radius:999px;padding:7px 16px;cursor:pointer}
+.flang button[aria-pressed=true]{background:#7b1420;color:#fff;border-color:#7b1420}
+@media(max-width:700px){body.ishome .top .me{flex-direction:row!important;position:absolute;top:50%!important;transform:translateY(-50%);right:12px}body.ishome .brand{padding-right:124px!important}.flang{margin-top:18px}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -753,6 +761,7 @@ body.noscroll{overflow:hidden}
 .pgm{display:inline-flex!important;align-items:center;gap:6px;text-decoration:none;padding:10px 16px!important;line-height:1.25;white-space:normal}
 </style>
 <main><div class="wrap" id="app"></div></main>
+<div class="flang" id="flang" role="group" aria-label="Taal / Langue / Sprache / Language"></div>
 <footer id="foot">Chaldeeuwse Kerk Sint-Efrem Mechelen · Je sterren, tekeningen en medailles worden bewaard op dit toestel.</footer>
 
 <script>
@@ -2547,7 +2556,7 @@ function paintStatic(){
   $('#lbl-st').textContent=tr('sterren','étoiles');$('#lbl-md').textContent=tr('medailles','médailles');
   const nav={weg:['Mijn weg','Mon chemin'],communie:['Communie','Communion'],speelplein:['Speelplein','Jeux'],kinderbijbel:['Kinderbijbel','Bible des enfants'],kalender:['Kalender','Calendrier'],gebeden:['Gebeden','Prières'],rugzak:['Mijn rugzak','Mon sac à dos'],boekje:['Mijn boekje','Mon carnet'],donaties:['Donaties','Dons']};
   $('#foot').textContent=tr('Chaldeeuwse Kerk Sint-Efrem Mechelen · Je sterren, tekeningen en medailles worden bewaard op dit toestel.','Église chaldéenne Saint-Éphrem Malines · Tes étoiles, dessins et médailles sont gardés sur cet appareil.');
-  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));if(!DE_READY){const d=document.querySelector('.lang button[data-l="de"]');if(d)d.remove()}}
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));const fl=$('#flang');if(fl){const LN={nl:'Nederlands',fr:'Français',de:'Deutsch',en:'English'};fl.innerHTML=`<span>🌐</span>`+[...document.querySelectorAll('.lang button')].filter(b=>DE_READY||b.dataset.l!=='de').map(b=>`<button data-l="${b.dataset.l}" aria-pressed="${b.dataset.l===LANG}">${LN[b.dataset.l]||b.dataset.l.toUpperCase()}</button>`).join('');fl.querySelectorAll('button').forEach(x=>x.onclick=()=>{const h=document.querySelector(`.lang button[data-l="${x.dataset.l}"]`);if(h)h.click()})}if(!DE_READY){const d=document.querySelector('.lang button[data-l="de"]');if(d)d.remove()}}
 function applyLang(){const fr=LANG==='fr',de=LANG==='de',P=(f,d,n)=>fr?f:de?(d||n):n;
   L=P(FR.L,DE.L,L_NL);BIB=P(FR.BIB,DE.BIB,BIB_NL);SEA=P(FR.SEA,DE.SEA,SEA_NL);TY=P(FR.TY,DE.TY,TY_NL);CATCH=P(FR.CATCH,DE.CATCH,CATCH_NL);RAAD=P(FR.RAAD,DE.RAAD,RAAD_NL);GAMES=P(FR.GAMES,DE.GAMES,GAMES_NL);LETTERS=P(FR.LETTERS,DE.LETTERS,LETTERS_NL);
   ALLMC=L.flatMap(l=>l.ex.filter(e=>e.k==='mc').flatMap(e=>e.q));paintStatic()}
