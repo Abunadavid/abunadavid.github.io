@@ -237,16 +237,27 @@ button.hqb{border:0;padding:0;cursor:pointer;font:inherit;min-height:0}
 /* kop op gsm: knoppen in een rij bovenaan, groter logo met volle breedte voor de naam */
 @media(max-width:700px){
  body.nocom .top{padding:8px 0 12px!important}
- body.nocom .top .wrap{flex-direction:column-reverse;align-items:stretch;gap:0!important}
- body.nocom .top .brand{margin-top:4px}
+ body.nocom .top .wrap{flex-direction:column;align-items:stretch;gap:8px!important}
+ body.nocom .top .brand{margin-top:0}
  body.nocom .top .hqb{width:34px;height:34px}body.nocom .top .hqb svg{width:18px;height:18px}
- body.nocom .top{padding-top:6px!important}
+ body.nocom .top{padding-top:12px!important;padding-bottom:10px!important}
  body.nocom .top .me{position:static!important;transform:none!important;align-self:flex-end;top:auto!important;right:auto!important}
  body.nocom .brand,body.ishome .brand,body.nocom:not(.ishome) .brand{padding-right:0!important;gap:14px!important}
  body.nocom .brand img{width:76px!important;height:76px!important}
  body.nocom .brand h1{font-size:21px!important;line-height:1.15}
  body.nocom .brand p{font-size:13px!important;margin-top:4px!important}
 }
+
+/* wereldbol in de kop */
+.hq .flang{position:relative;display:inline-flex;margin:0;padding:0}
+.hq .flg{position:relative;padding:0!important;border:0!important;background:#5a0f18!important;color:#f2b632!important;border-radius:50%!important}
+.hq .flg .flgc{position:absolute;right:-3px;bottom:-3px;background:#f2b632;color:#5a0f18;font-size:8.5px;font-weight:800;border-radius:6px;padding:1px 3px;line-height:1.2}
+.hq .flm{top:calc(100% + 8px);bottom:auto!important;left:auto!important;right:-40px;transform:none!important}
+#foot{margin-top:14px!important}
+body.ishome main,body.ishome #app{padding-bottom:4px!important;min-height:0!important;margin-bottom:0!important}body.ishome #foot{margin-top:10px!important;padding-top:6px!important}
+
+.brand p{display:none!important}
+@media(max-width:700px){body.nocom .top .me{align-self:flex-end}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -257,7 +268,7 @@ button.hqb{border:0;padding:0;cursor:pointer;font:inherit;min-height:0}
     <div class="me">
       <label for="kid" style="position:absolute;left:-9999px">Mijn naam</label>
       <input id="kid" type="text" placeholder="Typ je naam" maxlength="30" autocomplete="off">
-      <span class="hq"><a class="hqb" href="#zoeken" aria-label="Zoeken" title="Zoeken"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a><a class="hqb" href="#kalender" aria-label="Kalender" title="Kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.8" fill="currentColor"/></svg></a><button class="hqb" id="hmenu" type="button" aria-label="Menu" title="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></span>
+      <span class="hq"><a class="hqb" href="#zoeken" aria-label="Zoeken" title="Zoeken"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a><a class="hqb" href="#kalender" aria-label="Kalender" title="Kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.8" fill="currentColor"/></svg></a><span class="flang" id="flang"></span><button class="hqb" id="hmenu" type="button" aria-label="Menu" title="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></span>
       <div class="lang" role="group" aria-label="Taal / Langue / Sprache"><button data-l="nl">NL</button><button data-l="fr">FR</button><button data-l="de">DE</button></div>
       <span class="pill" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#f2b632"/></svg><span><b id="total">0</b> <span id="lbl-st">sterren</span></span></span>
       <span class="pill"><span><b id="medals">0</b> <span id="lbl-md">medailles</span></span></span>
@@ -779,7 +790,6 @@ body.noscroll{overflow:hidden}
 .pgm{display:inline-flex!important;align-items:center;gap:6px;text-decoration:none;padding:10px 16px!important;line-height:1.25;white-space:normal}
 </style>
 <main><div class="wrap" id="app"></div></main>
-<div class="flang" id="flang" role="group" aria-label="Taal / Langue / Sprache / Language"></div>
 <footer id="foot">Chaldeeuwse Kerk Sint-Efrem Mechelen · Je sterren, tekeningen en medailles worden bewaard op dit toestel.</footer>
 
 <script>
@@ -2783,7 +2793,7 @@ function paintStatic(){
   const nav={weg:['Mijn weg','Mon chemin'],communie:['Communie','Communion'],speelplein:['Speelplein','Jeux'],kinderbijbel:['Kinderbijbel','Bible des enfants'],kalender:['Kalender','Calendrier'],gebeden:['Gebeden','Prières'],rugzak:['Mijn rugzak','Mon sac à dos'],boekje:['Mijn boekje','Mon carnet'],donaties:['Donaties','Dons']};
   $('#foot').textContent=tr('Chaldeeuwse Kerk Sint-Efrem Mechelen · Je sterren, tekeningen en medailles worden bewaard op dit toestel.','Église chaldéenne Saint-Éphrem Malines · Tes étoiles, dessins et médailles sont gardés sur cet appareil.');
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));const fl=$('#flang');if(fl){const LN={nl:'Nederlands',fr:'Français',de:'Deutsch',en:'English'};const ls=[...document.querySelectorAll('.lang button')].filter(b=>DE_READY||b.dataset.l!=='de').map(b=>b.dataset.l);
- fl.innerHTML=`<button class="flg" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Taal / Langue / Sprache"><span class="flgi">🌐</span><span class="flgc">${LANG.toUpperCase()}</span></button><div class="flm" role="menu" hidden>${ls.map(l=>`<button role="menuitemradio" data-l="${l}" aria-checked="${l===LANG}">${l===LANG?'✓ ':''}${LN[l]}</button>`).join('')}</div>`;
+ fl.innerHTML=`<button class="hqb flg" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Taal / Langue / Sprache" title="Taal / Langue / Sprache"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="flgc">${LANG.toUpperCase()}</span></button><div class="flm" role="menu" hidden>${ls.map(l=>`<button role="menuitemradio" data-l="${l}" aria-checked="${l===LANG}">${l===LANG?'✓ ':''}${LN[l]}</button>`).join('')}</div>`;
  const g=fl.querySelector('.flg'),mm=fl.querySelector('.flm');const close=()=>{mm.hidden=true;g.setAttribute('aria-expanded','false')};
  g.onclick=e=>{e.stopPropagation();mm.hidden=!mm.hidden;g.setAttribute('aria-expanded',String(!mm.hidden))};
  mm.querySelectorAll('button').forEach(x=>x.onclick=()=>{close();const h=document.querySelector(`.lang button[data-l="${x.dataset.l}"]`);if(h)h.click()});
