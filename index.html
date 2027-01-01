@@ -1373,7 +1373,7 @@ Que pouvons-nous faire cette semaine ? Trois petites choses. Ouvre ta porte, com
 Que Dieu, qui fait grâce, prépare nos cœurs à la naissance de son Fils. Amen.`]}
 ];
 
-/* ---------- teksten uit teksten/*.txt (bewerkbaar op GitHub) ---------- */
+/* ---------- gebeden en homilieën uit het Google-blad ---------- */
 const KOVR={};
 function parseTxt(t){const o={};let id=null,key=null;for(const l of t.replace(/\r/g,'').split('\n')){let m;if(/^#/.test(l))continue;if(m=l.match(/^====\s*(.+?)\s*====\s*$/)){id=m[1].trim();o[id]={};key=null;continue}if(id&&(m=l.match(/^\[(.+?)\]\s*$/))){key=m[1].trim();o[id][key]='';continue}if(id&&key)o[id][key]+=(o[id][key]?'\n':'')+l}for(const id in o)for(const k in o[id])o[id][k]=o[id][k].replace(/^\n+|\s+$/g,'');return o}
 function tDict(nl,de,en){if(!nl)return;if(de)DE_T[nl]=de;if(en)EN_T[nl]=en}
@@ -1382,10 +1382,12 @@ function applyGebeden(o){const IDS={'kruisteken':0,'onze-vader':1,'wees-gegroet'
   if(i!=null){const p=PRAY[i],q=FR.PRAYTXT[i];PRAY[i]=[g('Titel NL')||p[0],g('Tekst NL')||p[1],g('Syrisch schrift')||p[2],g('Uitspraak')||p[3]];FR.PRAYTXT[i]=[g('Titel FR')||q[0],g('Tekst FR')||q[1]];tDict(PRAY[i][0],g('Titel DE'),g('Titel EN'));tDict(PRAY[i][1],g('Tekst DE'),g('Tekst EN'))}
   else if(g('Titel NL')&&g('Tekst NL')){KOVR[id]=[g('Titel NL'),g('Titel FR')||g('Titel NL'),g('Tekst NL'),g('Tekst FR')||g('Tekst NL'),g('Syrisch schrift'),g('Uitspraak'),g('Uitleg NL'),g('Uitleg FR')||g('Uitleg NL')];tDict(g('Titel NL'),g('Titel DE'),g('Titel EN'));tDict(g('Tekst NL'),g('Tekst DE'),g('Tekst EN'));tDict(g('Uitleg NL'),g('Uitleg DE'),g('Uitleg EN'))}}}
 function applyHom(o){const L=[];for(const d in o){if(!/^\d{4}-\d{2}-\d{2}$/.test(d))continue;const f=o[d],g=k=>f[k]||'';if(!g('Tekst NL'))continue;const h={d,nl:[g('Titel NL'),g('Tekst NL')]};h.fr=g('Tekst FR')?[g('Titel FR')||g('Titel NL'),g('Tekst FR')]:h.nl;if(g('Tekst DE'))h.de=[g('Titel DE')||g('Titel NL'),g('Tekst DE')];if(g('Tekst EN'))h.en=[g('Titel EN')||g('Titel NL'),g('Tekst EN')];L.push(h)}if(L.length){HOM.length=0;HOM.push(...L)}}
-async function tekstLoad(){if(!/^https?:/.test(location.protocol))return;const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'');
- const [a,b]=await Promise.all([get('teksten/gebeden.txt'),get('teksten/homilieen.txt')]);let ch=false;
- try{if(a){applyGebeden(parseTxt(a));ch=true}}catch(e){console.log('gebeden.txt',e)}try{if(b){applyHom(parseTxt(b));ch=true}}catch(e){console.log('homilieen.txt',e)}
- const h=location.hash.slice(1)||'home';if(ch&&/^(home|gebeden|kerkgebeden|homilieen|zoeken|eerste-communie)$/.test(h))route()}
+
+const GCOLS=['ID','Titel NL','Titel FR','Titel DE','Titel EN','Tekst NL','Tekst FR','Tekst DE','Tekst EN','Syrisch schrift','Uitspraak','Uitleg NL','Uitleg FR','Uitleg DE','Uitleg EN'],HCOLS=['Datum','Titel NL','Tekst NL','Titel FR','Tekst FR','Titel DE','Tekst DE','Titel EN','Tekst EN'];
+function textsApply(d){if(!d)return false;let ch=false;const row=(cols,r)=>{const f={};cols.forEach((c,i)=>{if(i&&r[i]&&r[i].trim())f[c]=r[i].replace(/\r/g,'').trim()});return f};
+ try{if(d.gebeden&&d.gebeden.length){const o={};d.gebeden.forEach(r=>{const id=(r[0]||'').trim().toLowerCase();if(id)o[id]=row(GCOLS,r)});applyGebeden(o);ch=true}}catch(e){console.log('gebeden',e)}
+ try{if(d.homilieen&&d.homilieen.length){const o={};d.homilieen.forEach(r=>{const k=feedDate(r[0]);if(k)o[k]=row(HCOLS,r)});applyHom(o);ch=true}}catch(e){console.log('homilieen',e)}
+ return ch}
 function viewHom(){setTab('homilieen');const list=[...HOM].sort((a,b)=>a.d<b.d?1:-1);
   app.innerHTML=parHead(tr('Homilieën','Homélies'),tr('De zondagspreek, met de lezingen van de dag.','L’homélie du dimanche, avec les lectures du jour.'))+`<div class="hlist">${list.map((h,i)=>{const d=pd(h.d),kd=KDAY[h.d],x=LANG==='fr'?h.fr:LANG==='de'&&h.de?h.de:LANG==='en'&&h.en?h.en:h.nl;
    return`<details class="hcard"${i?'':' open'}><summary><span class="ndate"><b>${d.getDate()}</b>${monN(d.getMonth()).slice(0,3)} ${d.getFullYear()}</span><span><small>${kd?tr(kd[0],kd[1]):''}</small><b>${x[0]}</b></span><span class="kch">▾</span></summary>${kd&&kd[2]?`<div class="hread"><p class="klh">${tr('Lezingen','Lectures')}</p>${readHTML(kd[2])}</div>`:''}<div class="htxt">${x[1].split('\n\n').map(p=>`<p>${p}</p>`).join('')}</div></details>`}).join('')}</div>`}
@@ -1616,7 +1618,7 @@ function viewPrivacy(){setTab('privacy');const S=(h,p)=>`<div class="pcard"><h3>
 const APPMODE=window.APPMODE||'';
 const SITE=(/^https?:/.test(location.protocol)&&!/claude\.(ai|site)|claudeusercontent/.test(location.host))?location.origin+location.pathname.replace(/[^/]*$/,''):'https://abunadavid.github.io/';
 // --- Zelf aanpasbaar: plak hier de gepubliceerde CSV-links van de Google Sheet (Bestand → Delen → Publiceren op internet → CSV)
-const FEED={nieuws:'',activiteiten:''};
+const FEED={nieuws:'',activiteiten:'',gebeden:'',homilieen:''};
 function csvParse(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()))}
 function feedDate(v){v=(v||'').trim();let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;return ''}
 function feedApply(d){if(!d)return;const fr=(a,b)=>(b||'').trim()||a;
@@ -1625,8 +1627,8 @@ function feedApply(d){if(!d)return;const fr=(a,b)=>(b||'').trim()||a;
 try{feedApply(JSON.parse(localStorage.getItem('se-feed')||'null'))}catch(e){}
 function feedLoad(){const ks=Object.keys(FEED).filter(k=>FEED[k]);if(!ks.length)return;
   Promise.all(ks.map(k=>fetch(FEED[k],{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>[k,t?csvParse(t).slice(1):[]]).catch(()=>[k,null]))).then(res=>{const d={};res.forEach(([k,v])=>{if(v)d[k]=v});if(!Object.keys(d).length)return;
-   try{localStorage.setItem('se-feed',JSON.stringify(d))}catch(e){}const before=NEWS.length+ACT.length;feedApply(d);
-   if(NEWS.length+ACT.length!==before){const h=location.hash.slice(1);if(!h||h==='home'||h==='nieuws'||h.startsWith('groep-')||h==='kalender')route()}})}
+   try{localStorage.setItem('se-feed',JSON.stringify(d))}catch(e){}const before=NEWS.length+ACT.length;feedApply(d);const tc=textsApply(d);
+   const h=location.hash.slice(1);if((NEWS.length+ACT.length!==before&&(!h||h==='home'||h==='nieuws'||h.startsWith('groep-')||h==='kalender'))||(tc&&/^(|home|gebeden|kerkgebeden|homilieen|zoeken)$/.test(h)))route()})}
 
 // --- WhatsApp
 PAR.whatsapp=PAR.whatsapp||''; // link naar het WhatsApp-kanaal van de parochie, bv. https://whatsapp.com/channel/...
@@ -3036,7 +3038,7 @@ function applyLang(){const fr=LANG==='fr',de=LANG==='de',en=LANG==='en';const P=
 window.addEventListener('hashchange',route);
 $('#hmenu').onclick=()=>{const m=$('#smenu');m&&m.classList.contains('on')?menuClose():menuOpen()};
 new MutationObserver(()=>{clearTimeout(window.__fv);window.__fv=setTimeout(favInject,30)}).observe(app,{childList:true});
-applyLang();totals();route();feedLoad();tekstLoad();setTimeout(()=>startTour(false),700);
+applyLang();totals();try{textsApply(JSON.parse(localStorage.getItem('se-feed')||'null'))}catch(e){}route();feedLoad();setTimeout(()=>startTour(false),700);
 }
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update()})}).catch(()=>{});let rl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl){rl=false;location.reload()}})}</script>
