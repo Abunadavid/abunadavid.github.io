@@ -229,6 +229,10 @@ button.hqb{border:0;padding:0;cursor:pointer;font:inherit;min-height:0}
 .flang button{font:inherit;font-size:14px;font-weight:700;border:2px solid #d9c79a;background:#fff;color:#7b1420;border-radius:999px;padding:7px 16px;cursor:pointer}
 .flang button[aria-pressed=true]{background:#7b1420;color:#fff;border-color:#7b1420}
 @media(max-width:700px){body.ishome .top .me{flex-direction:row!important;position:absolute;top:50%!important;transform:translateY(-50%);right:12px}body.ishome .brand{padding-right:124px!important}.flang{margin-top:18px}}
+
+.flang{position:relative}.flg{display:inline-flex;align-items:center;gap:6px;border:2px solid #d9c79a;background:#fff;color:#7b1420;border-radius:999px;padding:6px 14px 6px 10px;cursor:pointer;font:inherit;font-weight:700;font-size:14px}.flgi{font-size:20px;line-height:1}.flg[aria-expanded=true]{border-color:#7b1420}
+.flm{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid #e6d6b2;border-radius:16px;box-shadow:0 10px 30px rgba(60,20,20,.2);padding:6px;min-width:190px;z-index:60;display:flex;flex-direction:column}.flm[hidden]{display:none}
+.flm button{border:0!important;background:none!important;color:#3a2a10!important;text-align:left;padding:11px 14px!important;border-radius:10px!important;font:inherit;font-size:15px;cursor:pointer}.flm button:hover{background:#f8e9eb!important}.flm button[aria-checked=true]{color:#7b1420!important;font-weight:700}
 </style>
 <header class="top">
   <div class="wrap">
@@ -2764,7 +2768,12 @@ function paintStatic(){
   $('#lbl-st').textContent=tr('sterren','étoiles');$('#lbl-md').textContent=tr('medailles','médailles');
   const nav={weg:['Mijn weg','Mon chemin'],communie:['Communie','Communion'],speelplein:['Speelplein','Jeux'],kinderbijbel:['Kinderbijbel','Bible des enfants'],kalender:['Kalender','Calendrier'],gebeden:['Gebeden','Prières'],rugzak:['Mijn rugzak','Mon sac à dos'],boekje:['Mijn boekje','Mon carnet'],donaties:['Donaties','Dons']};
   $('#foot').textContent=tr('Chaldeeuwse Kerk Sint-Efrem Mechelen · Je sterren, tekeningen en medailles worden bewaard op dit toestel.','Église chaldéenne Saint-Éphrem Malines · Tes étoiles, dessins et médailles sont gardés sur cet appareil.');
-  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));const fl=$('#flang');if(fl){const LN={nl:'Nederlands',fr:'Français',de:'Deutsch',en:'English'};fl.innerHTML=`<span>🌐</span>`+[...document.querySelectorAll('.lang button')].filter(b=>DE_READY||b.dataset.l!=='de').map(b=>`<button data-l="${b.dataset.l}" aria-pressed="${b.dataset.l===LANG}">${LN[b.dataset.l]||b.dataset.l.toUpperCase()}</button>`).join('');fl.querySelectorAll('button').forEach(x=>x.onclick=()=>{const h=document.querySelector(`.lang button[data-l="${x.dataset.l}"]`);if(h)h.click()})}if(!DE_READY){const d=document.querySelector('.lang button[data-l="de"]');if(d)d.remove()}}
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));const fl=$('#flang');if(fl){const LN={nl:'Nederlands',fr:'Français',de:'Deutsch',en:'English'};const ls=[...document.querySelectorAll('.lang button')].filter(b=>DE_READY||b.dataset.l!=='de').map(b=>b.dataset.l);
+ fl.innerHTML=`<button class="flg" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Taal / Langue / Sprache"><span class="flgi">🌐</span><span class="flgc">${LANG.toUpperCase()}</span></button><div class="flm" role="menu" hidden>${ls.map(l=>`<button role="menuitemradio" data-l="${l}" aria-checked="${l===LANG}">${l===LANG?'✓ ':''}${LN[l]}</button>`).join('')}</div>`;
+ const g=fl.querySelector('.flg'),mm=fl.querySelector('.flm');const close=()=>{mm.hidden=true;g.setAttribute('aria-expanded','false')};
+ g.onclick=e=>{e.stopPropagation();mm.hidden=!mm.hidden;g.setAttribute('aria-expanded',String(!mm.hidden))};
+ mm.querySelectorAll('button').forEach(x=>x.onclick=()=>{close();const h=document.querySelector(`.lang button[data-l="${x.dataset.l}"]`);if(h)h.click()});
+ if(!window.__flc){window.__flc=1;document.addEventListener('click',e=>{const m=document.querySelector('.flm');if(m&&!m.hidden&&!e.target.closest('#flang')){m.hidden=true}})}}if(!DE_READY){const d=document.querySelector('.lang button[data-l="de"]');if(d)d.remove()}}
 function applyLang(){const fr=LANG==='fr',de=LANG==='de',P=(f,d,n)=>fr?f:de?(d||n):n;
   L=P(FR.L,DE.L,L_NL);BIB=P(FR.BIB,DE.BIB,BIB_NL);SEA=P(FR.SEA,DE.SEA,SEA_NL);TY=P(FR.TY,DE.TY,TY_NL);CATCH=P(FR.CATCH,DE.CATCH,CATCH_NL);RAAD=P(FR.RAAD,DE.RAAD,RAAD_NL);GAMES=P(FR.GAMES,DE.GAMES,GAMES_NL);LETTERS=P(FR.LETTERS,DE.LETTERS,LETTERS_NL);
   ALLMC=L.flatMap(l=>l.ex.filter(e=>e.k==='mc').flatMap(e=>e.q));paintStatic()}
